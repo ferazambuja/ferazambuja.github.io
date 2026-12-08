@@ -36,11 +36,6 @@ COMPARATOR_REPO = "ferazambuja/cam16-hellwig-comparator"
 COMPARATOR_URL = f"https://github.com/{COMPARATOR_REPO}"
 HDR_ROUTE = "/hdr-platform/"
 HDR_PROJECT_URL = "https://github.com/ferazambuja/hdr-research"
-HDR_PROJECT_IMAGE = "/assets/hdr/template-editor-pattern-gallery.jpg"
-HDR_PROJECT_IMAGE_ALT = (
-    "HDR Research App template editor showing Gabors, a checkerboard, noise, "
-    "rings and a gradient beside the stimulus inspector."
-)
 HDR_VIDEO_TOOLS_ROUTE = "/hdr-video-tools/"
 HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools"
 MATLAB_MEASUREMENT_URL = "https://github.com/ferazambuja/colormeasure-matlab"
@@ -154,25 +149,17 @@ class HomeSelection:
 
 @dataclass(frozen=True)
 class HdrFigure:
-    """One published figure on the HDR platform page.
+    """One native-resolution screenshot and its caption."""
 
-    Screenshots ship as a WebP with a PNG beside it; diagrams are a single
-    SVG. Both carry their intrinsic size so the browser reserves the box
-    before the bytes arrive, and both link to the full-width file -- the
-    page shows them at half size, and interface text at half size is
-    readable but not legible.
-    """
-
-    stem: str
+    filename: str
     width: int
     height: int
     alt: str
     caption: str
-    vector: bool = False
 
     @property
     def display(self) -> str:
-        return f"/assets/hdr/{self.stem}.{'svg' if self.vector else 'png'}"
+        return f"/assets/hdr/{self.filename}"
 
 
 @dataclass(frozen=True)
@@ -206,68 +193,45 @@ HOME_SELECTIONS = (
 )
 
 
+HDR_HERO = HdrFigure(
+    "template-editor-pattern-gallery.jpg",
+    3428,
+    1980,
+    "Dark Template Editor with the Add objects palette, a canvas of six "
+    "patterns and shapes, and the color and layout inspector for a Gabor.",
+    "The Template Editor combines drawn stimuli, patterns, text and media "
+    "in a reusable layout.",
+)
+
+
 HDR_FIGURES = {
-    "STIMULUS_SHOT": HdrFigure(
-        "stimulus-authoring",
-        1600,
-        986,
-        "Stimulus editor showing two gray disks on a black field, with a layer "
-        "inspector reporting per-layer luminance in cd/m², the size mode, "
-        "and the display's extended-range context.",
-        "Two circle layers at 60.0 and 95.0 cd/m². The inspector reports a "
-        "0.95× extended-range ratio against a 100 cd/m² render white.",
-    ),
-    "SIGNAL_PATH": HdrFigure(
-        "hdr-signal-path",
-        1260,
-        1040,
-        "Six-stage flow from authored stimulus to measured display output, "
-        "grouped into requested stimulus state, realized renderer state, and "
-        "measured output.",
-        "The signal path connects requested stimulus settings to rendered "
-        "pixels and an instrument reading, so the three can be compared.",
-        vector=True,
-    ),
     "STUDY_AUTHORING": HdrFigure(
-        "study-authoring",
-        1600,
-        1005,
-        "Study authoring workspace with the card preview showing two oblique "
-        "sinusoidal gratings in circular apertures, a spatial "
-        "two-alternative forced-choice binding, and a generated trial "
-        "schedule.",
-        "200 trials expanded from seed 99999, counterbalanced 100 left and 100 "
-        "right. This card is marked Training, so its trials are excluded "
-        "from fitting.",
+        "study-authoring.png",
+        3456,
+        2000,
+        "Dark Study Authoring window. The sequence alternates neutral "
+        "adaptation cards and comparison groups. The selected preview shows "
+        "gray centers in teal and pink surrounds.",
+        "Color in Context uses one reusable layout for four comparisons "
+        "across two groups, each preceded by a neutral field.",
     ),
-    "STUDY_LIBRARY": HdrFigure(
-        "study-library",
-        1600,
-        1004,
-        "Study library listing four studies with identifiers, schema versions, "
-        "perceptual models, and per-study readiness badges.",
-        "Three bundled thesis studies and a researcher-authored draft, with "
-        "their perceptual models and readiness status.",
+    "MEDIA_COMPARISON": HdrFigure(
+        "media-comparison.png",
+        3456,
+        2000,
+        "Dark Study Authoring window showing two grayscale ramps side by "
+        "side above a gallery of six generated conditions.",
+        "Three synthetic ramp images produce six ordered comparisons in "
+        "the gallery.",
     ),
-    "RUN_READINESS": HdrFigure(
-        "run-readiness",
-        1600,
-        929,
-        "Run-readiness evaluation showing study validation state, "
-        "luminance-envelope readiness with per-target measurement rows, and a "
-        "rehearsal-only posture.",
-        "The study's requested luminances need calibration measurements "
-        "before formal capture can proceed.",
-    ),
-    "EDR_CONTRACT": HdrFigure(
-        "edr-contract",
-        1260,
-        940,
-        "Reference table of the five surface fields that place a macOS layer "
-        "in extended dynamic range, with the value each must hold.",
-        "Five surface settings used to enable extended range and control "
-        "tone mapping in the macOS renderer.",
-        vector=True,
+    "ANALYSIS": HdrFigure(
+        "psychometric-fit-simulated.png",
+        1360,
+        1856,
+        "Dark saved-results sheet showing a logistic response curve, "
+        "a 95% threshold interval, and CSV and JSON export controls.",
+        "A demonstration fit from 11,600 simulated responses estimates the "
+        "75%-correct threshold at 48.03 cd/m² (95% interval 47.27–48.77 cd/m²).",
     ),
 }
 
@@ -1976,8 +1940,9 @@ def selected_work(cards: list[Card]) -> str:
     hdr = (
         '<article class="home-work-card home-work-feature">'
         f'<a class="home-work-figure" href="{HDR_ROUTE}">'
-        f'<img src="{HDR_PROJECT_IMAGE}" width="1600" height="787" loading="lazy" '
-        f'alt="{HDR_PROJECT_IMAGE_ALT}"></a>'
+        f'<img src="{HDR_HERO.display}" width="{HDR_HERO.width}" '
+        f'height="{HDR_HERO.height}" loading="lazy" '
+        f'alt="{html.escape(HDR_HERO.alt, quote=True)}"></a>'
         '<div><p class="project-kind">Swift · Metal · visual experiments</p>'
         f'<h3><a href="{HDR_ROUTE}">HDR Research App</a></h3>'
         '<p>Design SDR and HDR stimuli, rehearse visual perception studies, and '
@@ -2219,26 +2184,14 @@ def camera_control_page(site_dir: Path) -> str:
     )
 
 
-def hdr_figure(figure: HdrFigure) -> str:
-    """Render one figure, WebP first with the PNG as the served fallback."""
-
+def hdr_figure(figure: HdrFigure, *, hero: bool = False) -> str:
     alt = html.escape(figure.alt, quote=True)
-    dimensions = f'width="{figure.width}" height="{figure.height}"'
-    if figure.vector:
-        media = (
-            f'<img src="{figure.display}" alt="{alt}" {dimensions} loading="lazy">'
-        )
-    else:
-        media = (
-            "<picture>"
-            f'<source srcset="/assets/hdr/{figure.stem}.webp" type="image/webp">'
-            f'<img src="{figure.display}" alt="{alt}" {dimensions} loading="lazy">'
-            "</picture>"
-        )
-    kind = "hdr-diagram" if figure.vector else "hdr-shot"
+    loading = 'fetchpriority="high"' if hero else 'loading="lazy"'
+    kind = "hdr-shot hdr-shot-portrait" if figure.height > figure.width else "hdr-shot"
     return (
         f'<figure class="{kind}">'
-        f'<a href="{figure.display}">{media}</a>'
+        f'<a href="{figure.display}"><img src="{figure.display}" alt="{alt}" '
+        f'width="{figure.width}" height="{figure.height}" {loading}></a>'
         f"<figcaption>{html.escape(figure.caption)}</figcaption>"
         "</figure>"
     )
@@ -2254,23 +2207,7 @@ def hdr_page(site_dir: Path) -> str:
         placeholder = f"<!-- {marker} -->"
         if placeholder not in body_html:
             raise SystemExit(f"HDR page placement marker disappeared: {marker}")
-        rendered = hdr_figure(figure)
-        if marker == "EDR_CONTRACT":
-            # Correct and useful, but five fields of surface configuration is
-            # not the main reading path. Behind a summary it stays available
-            # to the reader who wants it and out of the way of the one who
-            # came for the instrument.
-            rendered = (
-                '<details class="hdr-detail"><summary>How the macOS HDR '
-                "surface is configured</summary>"
-                "<p>Extended range needs <code>rgba16Float</code>, "
-                "<code>extendedLinearDisplayP3</code>, "
-                "<code>preferredDynamicRange .high</code>, a "
-                "<code>contentsHeadroom</code> above 1.0, and "
-                "<code>toneMapMode .never</code>.</p>"
-                f"{rendered}</details>"
-            )
-        body_html = body_html.replace(placeholder, rendered)
+        body_html = body_html.replace(placeholder, hdr_figure(figure))
     return page(
         title=f"HDR Research App · {AUTHOR}",
         description=(
@@ -2279,21 +2216,18 @@ def hdr_page(site_dir: Path) -> str:
         ),
         body=(
             "<h1>HDR Research App</h1>"
-            '<p class="lede">Design, rehearse and run visual perception studies on SDR and HDR displays.</p>'
+            '<p class="lede">Design, rehearse, and run visual perception studies on SDR and HDR displays.</p>'
+            '<p class="tool-platform">macOS 26+ · In development</p>'
             f'<p class="tool-actions"><a class="tool-button" href="{HDR_PROJECT_URL}">Official project page</a>'
             '<a href="#engineering-case-study">Engineering case study ↓</a></p>'
-            '<figure class="hdr-shot">'
-            f'<a href="{HDR_PROJECT_IMAGE}"><img src="{HDR_PROJECT_IMAGE}" width="1600" height="787" '
-            f'alt="{HDR_PROJECT_IMAGE_ALT}"></a>'
-            '<figcaption>The template editor places patterns and their stimulus controls in one workspace.</figcaption>'
-            '</figure>'
+            f'{hdr_figure(HDR_HERO, hero=True)}'
             f'<div class="prose hdr">{body_html}</div>'
         ),
         canonical=HDR_ROUTE,
         nav_active="hdr",
         depth_class="hdr-page",
-        social_image=HDR_PROJECT_IMAGE,
-        social_image_alt=HDR_PROJECT_IMAGE_ALT,
+        social_image=HDR_HERO.display,
+        social_image_alt=HDR_HERO.alt,
     )
 
 

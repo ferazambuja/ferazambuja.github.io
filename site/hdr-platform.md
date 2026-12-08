@@ -1,79 +1,83 @@
-Build reusable stimuli from patterns, images and video. Plan and rehearse
-repeatable trials, then review responses and export analyses. Studies can
-include instrument readings for supported display targets.
-
 ## Engineering case study
 
-The app began as the research instrument for my MS thesis in color science.
-These examples show how I connected stimulus authoring, trial design and
-display measurement.
-
-A study may request a stimulus in cd/m², CIE xy and degrees of visual angle,
-while the display accepts pixels. The working color space, GPU composition and
-OS tone mapping can change the light an observer sees. The app keeps the
-requested settings, renderer state and instrument measurements identifiable
-through that process so they can be compared.
+I began building HDR Research App as an instrument for my master's thesis in
+color science. It now lets researchers create their own studies and trace each
+response back to the stimulus and interval. The engineering challenge is to
+preserve what the researcher requested, what the app presented, and what the
+participant reported in one session record.
 
 ## Authoring a stimulus in physical units
 
-<!-- STIMULUS_SHOT -->
+Start with a blank canvas or reuse a template. Arrange shapes, text, images,
+and video, then choose which properties stay fixed and which vary by condition.
+For example, sweep a Gabor's contrast while holding its orientation, spatial
+frequency, and authored mean luminance fixed.
 
-Each layer has a requested luminance in cd/m²: 60.0 and 95.0 for the two disks
-shown here. The inspector also exposes the size mode (normalized, degVA, or
-mm), the associated study card and the display context. This example's 95.0
-cd/m² request is 0.95× a 100 cd/m² render white; the panel reports a 1,600-nit
-estimated cap. These are authored settings and reported display information,
-not measured light output or participant results.
-
-For an HDR study, the renderer must enable extended range and control tone
-mapping so the OS does not reshape the intended luminance relationships. The
-app configures the five related surface fields together; their exact settings
-are shown in the technical detail below.
-
-## From authored units to pixels
-
-<!-- SIGNAL_PATH -->
-
-Color and luminance need separate control when a study changes one while
-holding the other fixed. The renderer normalizes chromaticity ratios in
-Display P3 and carries them separately from luminance through the GPU, combining
-them at final composition. A CR-250 spot measurement can then be compared with
-the requested stimulus and renderer state as its own run-linked observation.
+- **Color and luminance.** Specify luminance in cd/m² and work in spaces such as
+  CIE xyY, CIELAB, ICtCp, or JzAzBz.
+- **Size and viewing distance.** Size an object relative to the canvas, in
+  millimetres on the screen, or in degrees of visual angle. The app uses the
+  display's calibrated physical scale and the observer's eye-to-screen
+  distance to convert angular sizes to pixels. At a viewing distance of 60 cm,
+  a centered target spanning 2° is about 21 mm wide.
 
 ## Design and repeat a trial sequence
 
+In **Color in Context**, the two centers have identical authored CIELAB values.
+The study changes the surrounds and their positions, with a brief neutral
+adaptation field before each group. The researcher can inspect the generated
+conditions, run order, and response steps in **Trial Storyboard**, then rehearse
+the session in **Pilot**. A saved schedule keeps the generated order and seed
+with the response record.
+
 <!-- STUDY_AUTHORING -->
 
-A study combines stimulus cards with a participant task. The spatial-frequency
-example uses a two-alternative forced-choice task, or 2AFC: the participant
-responds by clicking one of two stimuli. The app expands the cards into a
-schedule of 200 trials, balanced at 100 left and 100 right assignments.
+The same workflow can compare image or video treatments. Group originals by
+scene, set clip trims where applicable, and generate pairs in both presentation
+orders to check for a side or order preference.
 
-Saving the generated schedule and its random seed makes the trial sequence
-reconstructable from the run record. The example uses seed 99999. Trials marked
-*Training* are excluded from fitting participant responses, keeping practice
-separate from the analysis.
+<!-- MEDIA_COMPARISON -->
 
-<!-- STUDY_LIBRARY -->
+## From authored units to pixels
 
-The study library includes three bundled thesis studies and a researcher-authored
-draft. Each study declares its perceptual model: CIELAB for the SDR color and
-spatial studies, JzCzHz for the HDR contrast study. New studies use the same
-validation as the bundled ones, so their authoring and readiness checks remain
-part of the workflow.
+For procedural stimuli, Swift converts the authored color into the working
+space and passes color and luminance separately to Metal, which combines them
+during composition. The HDR presentation surface uses extended-linear Display
+P3 and disables adaptive system tone mapping on that path. Available display
+headroom can still limit the output. A rendered pixel value alone cannot
+establish how much light left the screen.
 
 ## Check stimulus calibration before a study
 
-<!-- RUN_READINESS -->
+Use a **Colorimetry Research CR-250 spectroradiometer** to check luminance and
+color on supported targets. When luminance correction is available, the app
+adjusts the renderer setting and measures again until the reading meets your
+tolerance or the app reports why it stopped. The record shows three values for
+the same target.
 
-For studies that declare display measurements, the app checks those targets
-before formal capture. This example reads *Needs calibration*. It declares
-nine measurement targets, eight at 1000 cd/m², with no measured rows recorded
-yet. Preview and Pilot provide rehearsal while those readings are being prepared.
+<dl class="hdr-measurement-flow">
+  <div><dt>Requested</dt><dd>The luminance or color specified in the study.</dd></div>
+  <div><dt>Applied</dt><dd>The renderer setting used after any adjustment.</dd></div>
+  <div><dt>Measured</dt><dd>The meter reading and how it compares with the study tolerance.</dd></div>
+</dl>
 
-The measurement footprint (aperture and working distance), measurement method
-and spatial-frequency resolution are supplied at capture. These describe how
-the instrument samples the stimulus and whether it can resolve the intended
-target, so the preparation view leaves them for the measurement setup.
+The app distinguishes pre-run measurements from readings taken during a trial.
+Test/demo uses simulated readings to rehearse the workflow. Measuring a selected
+region of an image or clip is planned. Studies with media can already use a
+separate uniform measurement target.
 
-<!-- EDR_CONTRACT -->
+## Review responses and export results
+
+Return to a saved session to see the condition and alternatives behind a
+response. Choose an analysis suited to the task, such as a psychometric fit
+for forced-choice data or sensitivity estimates for yes/no detection. Export
+trial and result tables to CSV and supported analyses to JSON. A completed
+Formal run can also package its frozen design, responses, and applicable
+measurements.
+
+<!-- ANALYSIS -->
+
+HDR Research App is in development for macOS 26 and later. Display timing and
+physical measurement qualification are ongoing. The screenshots here are SDR
+interface previews. See the [official project page](https://github.com/ferazambuja/hdr-research)
+for the current task list, examples, and release status.
