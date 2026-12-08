@@ -1418,6 +1418,8 @@ def build(
         for name in (
             "site.css", "photo-viewer.js",
             "camera-control/still-life-regions.jpg", "camera-control/still-life-profile.jpg",
+            "hdr-video-tools/01-workspace.png", "hdr-video-tools/hdr-viewer.avif",
+            "hdr-video-tools/hdr-scope-panels.avif", "hdr-video-tools/hdr-comparison-panels.avif",
         )
     }
     for path in output.rglob("*.html"):
@@ -2093,10 +2095,10 @@ def reflective_feature() -> str:
 def hdr_video_tools_feature() -> str:
     return (
         '<article class="home-work-card home-work-feature home-app-card">'
-        f'<a class="home-work-figure" href="{HDR_VIDEO_TOOLS_ROUTE}">'
+        f'<a class="home-work-figure hdr-video-tools-thumbnail" href="{HDR_VIDEO_TOOLS_ROUTE}">'
         '<picture><source srcset="/assets/hdr-video-tools/hdr-viewer.avif" '
-        'type="image/avif" width="2972" height="1996">'
-        '<img src="/assets/hdr-video-tools/01-workspace.png" width="2100" height="1410" '
+        'type="image/avif" width="2880" height="1904">'
+        '<img src="/assets/hdr-video-tools/01-workspace.png" width="2036" height="1346" '
         'loading="lazy" alt="HDR Video Tools showing Night Harbor with an RGB Parade, '
         'histogram, and scan timeline."></picture></a>'
         '<div><p class="project-kind">HDR inspection · signal analysis · macOS</p>'

@@ -1,7 +1,7 @@
 Apple silicon · macOS 26 or later
 
 <figure class="hdr-shot">
-  <img src="/assets/hdr-video-tools/hdr-viewer.avif" width="2972" height="1996" alt="Night Harbor in HDR Video Tools with RGB Parade, an RGB histogram and the scan timeline.">
+  <img src="/assets/hdr-video-tools/hdr-viewer.avif" width="2880" height="1904" alt="Night Harbor in HDR Video Tools with RGB Parade, an RGB histogram and the scan timeline.">
   <figcaption>Synthetic Night Harbor demo at 00:03.500. The decoded signal peaks at 1,732 nits and the scan covers 144 pictures.</figcaption>
 </figure>
 
@@ -14,10 +14,10 @@ Apple silicon · macOS 26 or later
 ## App views
 
 <figure class="hdr-shot">
-  <img src="/assets/hdr-video-tools/hdr-scope-panels.avif" width="1824" height="1528" loading="lazy" alt="False Color and Gamut Classes with legends, RGB Parade, histogram and CIE 1931 xy density.">
+  <img src="/assets/hdr-video-tools/hdr-scope-panels.avif" width="1784" height="1461" loading="lazy" alt="False Color and Gamut Classes with legends, RGB Parade, histogram and CIE 1931 xy density.">
   <figcaption>Signal scopes and color diagnostics.</figcaption>
 </figure>
 <figure class="hdr-shot">
-  <img src="/assets/hdr-video-tools/hdr-comparison-panels.avif" width="1824" height="2056" loading="lazy" alt="HDR reference and candidate stills, a Delta E ITP map, Scan Findings and a P010 Code Parade.">
+  <img src="/assets/hdr-video-tools/hdr-comparison-panels.avif" width="1784" height="2013" loading="lazy" alt="HDR reference and candidate stills, a Delta E ITP map, Scan Findings and a P010 Code Parade.">
   <figcaption>A/B comparison, saved findings and native 10-bit Y′CbCr codes.</figcaption>
 </figure>

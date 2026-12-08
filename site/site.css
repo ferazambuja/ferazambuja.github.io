@@ -1165,11 +1165,13 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .hdr-video-tools-page .layout-plain { max-width: 67rem; }
 .hdr-video-tools-page .hdr-shot { max-width: none; }
+.hdr-video-tools-page .hdr-shot img { border: 0; border-radius: 0; }
 .hdr-video-tools-page .hdr-shot .hdr-asset-link { display: inline; }
 
 /* Project previews use the same image treatment. */
 .home-work-feature .home-work-figure { background: transparent; }
 .home-app-card .home-work-figure { background: #171a20; }
+.home-app-card .hdr-video-tools-thumbnail { background: transparent; }
 .home-work-feature .home-work-figure img {
   aspect-ratio: 5 / 3;
   object-fit: contain;
