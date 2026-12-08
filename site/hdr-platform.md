@@ -1,11 +1,12 @@
-A macOS application for authoring and running visual psychophysics studies on
-HDR and SDR displays, built as the instrument for an MS thesis in color
-science.
+Build reusable stimuli from patterns, images and video. Plan and rehearse
+repeatable trials, then review responses and export analyses. Studies can
+include instrument readings for supported display targets.
 
-I built tools for designing stimuli, arranging participant tasks and generating
-repeatable trial sequences. Researchers can specify stimulus luminance, color
-and size, prepare a study, and inspect the display and measurement settings
-needed to run it.
+## Engineering case study
+
+The app began as the research instrument for my MS thesis in color science.
+These examples show how I connected stimulus authoring, trial design and
+display measurement.
 
 A study may request a stimulus in cd/m², CIE xy and degrees of visual angle,
 while the display accepts pixels. The working color space, GPU composition and
@@ -65,12 +66,10 @@ part of the workflow.
 
 <!-- RUN_READINESS -->
 
-Before formal capture, the app checks that the study's requested luminances
-have corresponding measurements. The example reads *Needs calibration*: it
-declares nine measurement targets, eight at 1000 cd/m², with no measured rows
-recorded yet. Formal capture remains blocked until those measurements are
-captured or imported. Preview and Pilot provide rehearsal without archiving a
-formal bundle.
+For studies that declare display measurements, the app checks those targets
+before formal capture. This example reads *Needs calibration*. It declares
+nine measurement targets, eight at 1000 cd/m², with no measured rows recorded
+yet. Preview and Pilot provide rehearsal while those readings are being prepared.
 
 The measurement footprint (aperture and working distance), measurement method
 and spatial-frequency resolution are supplied at capture. These describe how

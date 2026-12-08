@@ -35,38 +35,32 @@ AUTHOR = "Fernando Voltolini de Azambuja"
 COMPARATOR_REPO = "ferazambuja/cam16-hellwig-comparator"
 COMPARATOR_URL = f"https://github.com/{COMPARATOR_REPO}"
 HDR_ROUTE = "/hdr-platform/"
+HDR_PROJECT_URL = "https://github.com/ferazambuja/hdr-research"
+HDR_PROJECT_IMAGE = "/assets/hdr/template-editor-pattern-gallery.jpg"
+HDR_PROJECT_IMAGE_ALT = (
+    "HDR Research App template editor showing Gabors, a checkerboard, noise, "
+    "rings and a gradient beside the stimulus inspector."
+)
 HDR_VIDEO_TOOLS_ROUTE = "/hdr-video-tools/"
+HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools-showcase"
+MATLAB_MEASUREMENT_URL = "https://github.com/ferazambuja/colormeasure-matlab"
+MATLAB_MEASUREMENT_IMAGE = "assets/color-measurement-matlab/measurement-workspace.jpg"
 CAMERA_CONTROL_ROUTE = "/camera-control/"
 CAMERA_CONTROL_FIGURES = {
-    "CAMERA_APP_SHOT": {
-        "file": "remote-live-view.webp", "width": 4064, "height": 2324,
-        "alt": "Capture Control showing a live iPhone view of a ColorChecker beside lens, shutter, ISO, white balance and focus controls.",
-        "caption": "Remote iPhone live view with lens, exposure, white balance and focus controls.",
+    "REGIONS_APP_SHOT": {
+        "file": "still-life-regions.jpg", "width": 2812, "height": 1916,
+        "alt": "Capture Control showing selected regions on a generated still life with an orange, blue mug and a line across the black and ivory cards.",
+        "caption": "Regions and a strip profile on a synthetic still life.",
     },
-    "INSPECTION_APP_SHOT": {
-        "file": "image-inspection.webp", "width": 2720, "height": 1824,
-        "alt": "Full image-inspection workspace with the tool sidebar, a ColorChecker photograph, a selected region and its coordinate inspector.",
-        "caption": "Inspect a photograph, position a measurement region and keep its coordinates and tools in view.",
+    "PROFILE_APP_SHOT": {
+        "file": "still-life-profile.jpg", "width": 2812, "height": 1916,
+        "alt": "The still-life card edge next to a red-channel line profile that rises sharply at the boundary, with source coordinates and values in a table.",
+        "caption": "The red-channel profile steps from 0.23 to 0.89 across the card edge.",
     },
-    "COMPARE_APP_SHOT": {
-        "file": "image-comparison.webp", "width": 2480, "height": 1624,
-        "alt": "Compare Images with two colour-chart views, linked navigation and independent HDR and SDR viewing controls.",
-        "caption": "Two views of the same photograph, with linked navigation and separate viewing-range controls.",
-    },
-    "ANALYSIS_APP_SHOT": {
-        "file": "colour-analysis.webp", "width": 2720, "height": 1824,
-        "alt": "Full colour-measurement workspace with a Lab plot, regional results table, export controls and source details.",
-        "caption": "Regional colour measurements bring plots, tables and exports together. Shown with a synthetic image example.",
-    },
-    "EXPORT_APP_SHOT": {
-        "file": "report-preview.webp", "width": 850, "height": 1100,
-        "alt": "Exported report page with a red-channel response plot and a table of chart-patch results.",
-        "caption": "A report page pairs the response plot with numerical results from a synthetic chart example.",
-    },
-    "SEQUENCE_APP_SHOT": {
-        "file": "capture-sequence-full.webp", "width": 2720, "height": 1824,
-        "alt": "Full Capture Sequences editor with the task sidebar, ordered step list, camera setup, per-photo exposure controls and Add Step action.",
-        "caption": "Each sequence step carries its own lens, output and exposure settings.",
+    "LIVE_VIEW_APP_SHOT": {
+        "file": "camerapilot-live-view.jpg", "width": 2468, "height": 1435,
+        "alt": "The Mac Camera workspace shows a live color-chart view with Main lens, shutter and ISO controls.",
+        "caption": "Tethered Live View with lens, exposure, and output controls.",
     },
 }
 REFLECTIVE_ROUTE = "/reflective-color-display/"
@@ -913,7 +907,7 @@ def topbar(canonical: str, nav_active: str, sidebar: bool = False) -> str:
     nav_items = [
         ("/", "Home", "home"),
         (f"/{IMAGING.key}/", "Imaging", "imaging"),
-        (HDR_ROUTE, "HDR platform", "hdr"),
+        (HDR_ROUTE, "HDR Research", "hdr"),
         (HDR_VIDEO_TOOLS_ROUTE, "HDR Video Tools", "hdr-video-tools"),
         (CAMERA_CONTROL_ROUTE, "Imaging app", "camera-control"),
         (REFLECTIVE_ROUTE, "Reflective display", "reflective"),
@@ -1422,6 +1416,9 @@ def build(
     camera_assets.mkdir(parents=True)
     for figure in CAMERA_CONTROL_FIGURES.values():
         shutil.copy2(site_dir / "assets" / "camera-control" / figure["file"], camera_assets / figure["file"])
+    matlab_preview = output / MATLAB_MEASUREMENT_IMAGE
+    matlab_preview.parent.mkdir(parents=True)
+    shutil.copy2(site_dir / MATLAB_MEASUREMENT_IMAGE, matlab_preview)
     pages_written += build_reflective_color(site_dir, output)
     hdr_output = output / "assets" / "hdr"
     shutil.copytree(site_dir / "hdr", hdr_output)
@@ -1976,21 +1973,30 @@ def selected_work(cards: list[Card]) -> str:
             f'<div><h3><a href="{route}">{html.escape(card.title)}</a></h3>'
             f'<p>{html.escape(selection.summary)}</p></div></article>'
         )
-    hero = HDR_FIGURES["STIMULUS_SHOT"]
     hdr = (
         '<article class="home-work-card home-work-feature">'
         f'<a class="home-work-figure" href="{HDR_ROUTE}">'
-        "<picture>"
-        f'<source srcset="/assets/hdr/{hero.stem}.webp" type="image/webp">'
-        f'<img src="{hero.display}" alt="{html.escape(hero.alt, quote=True)}" '
-        f'width="{hero.width}" height="{hero.height}" loading="lazy">'
-        "</picture></a>"
+        f'<img src="{HDR_PROJECT_IMAGE}" width="1600" height="787" loading="lazy" '
+        f'alt="{HDR_PROJECT_IMAGE_ALT}"></a>'
         '<div><p class="project-kind">Swift · Metal · visual experiments</p>'
-        f'<h3><a href="{HDR_ROUTE}">HDR/SDR research platform</a></h3>'
-        "<p>I built a macOS app spanning stimulus design, trial scheduling, "
-        "controlled presentation, psychometric analysis and structured export.</p>"
-        f'<p class="project-action"><a href="{HDR_ROUTE}">Explore the platform →</a></p>'
+        f'<h3><a href="{HDR_ROUTE}">HDR Research App</a></h3>'
+        '<p>Design SDR and HDR stimuli, rehearse visual perception studies, and '
+        'analyze participant responses alongside applicable display measurements.</p>'
+        f'<p class="project-action"><a href="{HDR_PROJECT_URL}">HDR Research App on GitHub →</a></p>'
         "</div></article>"
+    )
+    matlab_measurement = (
+        '<article class="home-work-card home-work-feature">'
+        f'<a class="home-work-figure" href="{MATLAB_MEASUREMENT_URL}">'
+        f'<img src="/{MATLAB_MEASUREMENT_IMAGE}" width="1650" height="1140" loading="lazy" '
+        'alt="Color Measurement for MATLAB workspace showing generated spectra and chromaticity."></a>'
+        '<div><p class="project-kind">MATLAB · instrument control · public beta</p>'
+        f'<h3><a href="{MATLAB_MEASUREMENT_URL}">Color Measurement for MATLAB</a></h3>'
+        '<p>Collect readings with scriptable instrument drivers and guided ColorChecker workflows. '
+        'Compare spectra and color measurements and save them for MATLAB analysis.</p>'
+        '<p class="project-kind">Screenshot uses generated demo readings.</p>'
+        f'<p class="project-action"><a href="{MATLAB_MEASUREMENT_URL}">Explore the app and beta →</a></p>'
+        '</div></article>'
     )
     imaging = (
         '<article class="home-work-card home-work-feature">'
@@ -2011,6 +2017,7 @@ def selected_work(cards: list[Card]) -> str:
         + camera_control_feature()
         + hdr_video_tools_feature()
         + hdr
+        + matlab_measurement
         + reflective_feature()
         + imaging
         + '</div><h2 id="tools-and-findings">Interactive color tools</h2>'
@@ -2122,7 +2129,9 @@ def hdr_video_tools_feature() -> str:
         '<div><p class="project-kind">HDR inspection · signal analysis · macOS</p>'
         f'<h3><a href="{HDR_VIDEO_TOOLS_ROUTE}">HDR Video Tools</a></h3>'
         '<p>Inspect decoded signals, compare versions, and return to the exact '
-        'pixels and frames behind a measurement.</p></div></article>'
+        'pixels and frames behind a measurement.</p>'
+        f'<p class="project-action"><a href="{HDR_VIDEO_PROJECT_URL}">HDR Video Tools on GitHub →</a></p>'
+        '</div></article>'
     )
 
 
@@ -2142,6 +2151,8 @@ def hdr_video_tools_page(site_dir: Path) -> str:
         body=(
             "<h1>HDR Video Tools</h1>"
             f'<p class="lede">{description}</p>'
+            f'<p class="tool-actions" id="availability"><a class="tool-button" href="{HDR_VIDEO_PROJECT_URL}">'
+            'Official project page</a></p>'
             f'<div class="prose">{body_html}</div>'
         ),
         canonical=HDR_VIDEO_TOOLS_ROUTE,
@@ -2153,18 +2164,17 @@ def hdr_video_tools_page(site_dir: Path) -> str:
 
 
 def camera_control_feature() -> str:
-    figure = CAMERA_CONTROL_FIGURES["CAMERA_APP_SHOT"]
+    figure = CAMERA_CONTROL_FIGURES["REGIONS_APP_SHOT"]
     return (
         '<article class="home-work-card home-work-feature">'
         f'<a class="home-work-figure" href="{CAMERA_CONTROL_ROUTE}">'
         f'<img src="/assets/camera-control/{figure["file"]}" '
         f'width="{figure["width"]}" height="{figure["height"]}" loading="lazy" '
         f'alt="{html.escape(figure["alt"], quote=True)}"></a>'
-        '<div><p class="project-kind">Remote capture · image analysis · Mac + iPhone</p>'
+        '<div><p class="project-kind">Camera testing · Image analysis</p>'
         f'<h3><a href="{CAMERA_CONTROL_ROUTE}">Capture Control</a></h3>'
-        "<p>Control an iPhone with live view, build reusable capture sequences, "
-        "and inspect the originals on the Mac. Compare RAW developments, "
-        "explore noise and colour, and turn results into reports.</p>"
+        "<p>Analyze RAW images and compare imaging pipelines on the Mac. "
+        "CameraPilot adds remote live view and repeatable iPhone or iPad capture.</p>"
         f'<p class="project-action"><a href="{CAMERA_CONTROL_ROUTE}">'
         "Explore the imaging app →</a></p></div></article>"
     )
@@ -2179,36 +2189,33 @@ def camera_control_page(site_dir: Path) -> str:
     for marker, figure in CAMERA_CONTROL_FIGURES.items():
         src = f'/assets/camera-control/{figure["file"]}'
         caption = figure["caption"]
-        figure_class = "hdr-shot app-report-shot" if marker == "EXPORT_APP_SHOT" else "hdr-shot"
         body_html = body_html.replace(
             f"<!-- {marker} -->",
-            f'<figure class="{figure_class}">'
+            '<figure class="hdr-shot">'
             f'<a href="{src}" data-photo-viewer data-photo-caption="{html.escape(caption, quote=True)}">'
             f'<img src="{src}" width="{figure["width"]}" height="{figure["height"]}" '
             f'alt="{html.escape(figure["alt"], quote=True)}" loading="lazy"></a>'
-            f'<figcaption>{html.escape(caption)} Select the image to enlarge it.</figcaption></figure>',
+            f'<figcaption>{html.escape(caption)}</figcaption></figure>',
         )
-    first = CAMERA_CONTROL_FIGURES["CAMERA_APP_SHOT"]
+    first = CAMERA_CONTROL_FIGURES["REGIONS_APP_SHOT"]
+    preview = f'/assets/camera-control/{first["file"]}'
     return page(
         title=f"Capture Control: Mac imaging workspace · {AUTHOR}",
         description=(
-            "Remote iPhone capture with live view, reusable capture sequences, "
-            "image inspection, RAW analysis, comparisons and reports on the Mac."
+            "Camera testing and image-quality analysis on macOS, with controlled "
+            "iPhone and iPad capture through CameraPilot."
         ),
         body=(
-            '<p class="eyebrow">Remote capture. Closer inspection. Clearer results.</p>'
             "<h1>Capture Control</h1>"
-            '<p class="lede">From the live view to the final report. '
-            'One imaging workspace for Mac and iPhone.</p>'
+            '<p class="lede">Camera testing and image-quality analysis on macOS.</p>'
             f'<div class="prose">{body_html}</div>'
-            + photo_viewer(
-                f'/assets/camera-control/{first["file"]}', first["alt"],
-                first["caption"],
-            )
+            + photo_viewer(preview, first["alt"], first["caption"])
         ),
         canonical=CAMERA_CONTROL_ROUTE,
         nav_active="camera-control",
         depth_class="camera-control-page",
+        social_image=preview,
+        social_image_alt=first["alt"],
     )
 
 
@@ -2265,24 +2272,28 @@ def hdr_page(site_dir: Path) -> str:
             )
         body_html = body_html.replace(placeholder, rendered)
     return page(
-        title=f"HDR psychophysics platform · {AUTHOR}",
+        title=f"HDR Research App · {AUTHOR}",
         description=(
-            "A macOS app for stimulus design, counterbalanced trial sequences "
-            "and HDR/SDR study preparation with display-calibration checks."
+            "A macOS app for designing, rehearsing and running visual perception "
+            "studies on SDR and HDR displays."
         ),
         body=(
-            "<h1>HDR psychophysics platform</h1>"
+            "<h1>HDR Research App</h1>"
+            '<p class="lede">Design, rehearse and run visual perception studies on SDR and HDR displays.</p>'
+            f'<p class="tool-actions"><a class="tool-button" href="{HDR_PROJECT_URL}">Official project page</a>'
+            '<a href="#engineering-case-study">Engineering case study ↓</a></p>'
+            '<figure class="hdr-shot">'
+            f'<a href="{HDR_PROJECT_IMAGE}"><img src="{HDR_PROJECT_IMAGE}" width="1600" height="787" '
+            f'alt="{HDR_PROJECT_IMAGE_ALT}"></a>'
+            '<figcaption>The template editor places patterns and their stimulus controls in one workspace.</figcaption>'
+            '</figure>'
             f'<div class="prose hdr">{body_html}</div>'
         ),
         canonical=HDR_ROUTE,
         nav_active="hdr",
         depth_class="hdr-page",
-        # This is the route most likely to be pasted into a message or a
-        # resume, and a link with no preview image renders as a bare text
-        # card next to whatever else is in the feed. PNG rather than the
-        # WebP beside it: link unfurlers are much less consistent about WebP.
-        social_image=f"/assets/hdr/{HDR_FIGURES['STIMULUS_SHOT'].stem}.png",
-        social_image_alt=HDR_FIGURES["STIMULUS_SHOT"].alt,
+        social_image=HDR_PROJECT_IMAGE,
+        social_image_alt=HDR_PROJECT_IMAGE_ALT,
     )
 
 

@@ -4,8 +4,15 @@ Source for [ferazambuja.github.io](https://ferazambuja.github.io), a portfolio
 of imaging engineering, color science, photography, and research-tool work.
 
 [Capture Control](https://ferazambuja.github.io/camera-control/) presents the
-Mac imaging workspace for remote iPhone capture with live view, reusable capture
-sequences, inspection, analysis, comparisons and reports.
+Mac toolkit for camera testing and image-quality analysis, with controlled
+iPhone and iPad capture through CameraPilot.
+
+[HDR Research App](https://github.com/ferazambuja/hdr-research),
+[HDR Video Tools](https://github.com/ferazambuja/hdr-video-tools-showcase), and
+[Color Measurement for MATLAB](https://github.com/ferazambuja/colormeasure-matlab)
+maintain their own project pages. The portfolio links to them for current
+features and releases. The HDR Research and MATLAB lead images come from
+those projects' public screenshot galleries.
 
 The site presents technical studies from
 [imaging-color-measurement](https://github.com/ferazambuja/imaging-color-measurement),
