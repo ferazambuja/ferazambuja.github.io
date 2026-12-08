@@ -39,16 +39,16 @@ HDR_PROJECT_URL = "https://github.com/ferazambuja/hdr-research"
 HDR_VIDEO_TOOLS_ROUTE = "/hdr-video-tools/"
 HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools"
 MATLAB_MEASUREMENT_URL = "https://github.com/ferazambuja/colormeasure-matlab"
-MATLAB_MEASUREMENT_IMAGE = "assets/color-measurement-matlab/measurement-workspace.jpg"
+MATLAB_MEASUREMENT_IMAGE = "assets/color-measurement-matlab/measurement-colorchecker.jpg"
 CAMERA_CONTROL_ROUTE = "/camera-control/"
 CAMERA_CONTROL_FIGURES = {
     "REGIONS_APP_SHOT": {
-        "file": "still-life-regions.jpg", "width": 2812, "height": 1916,
+        "file": "still-life-regions.jpg", "width": 2572, "height": 1716,
         "alt": "Capture Control showing selected regions on a generated still life with an orange, blue mug and a line across the black and ivory cards.",
         "caption": "Regions and a strip profile on a synthetic still life.",
     },
     "PROFILE_APP_SHOT": {
-        "file": "still-life-profile.jpg", "width": 2812, "height": 1916,
+        "file": "still-life-profile.jpg", "width": 2572, "height": 1716,
         "alt": "The still-life card edge next to a red-channel line profile that rises sharply at the boundary, with source coordinates and values in a table.",
         "caption": "The red-channel profile steps from 0.23 to 0.89 across the card edge.",
     },
@@ -1415,7 +1415,10 @@ def build(
     )
     asset_versions = {
         f"/assets/{name}": hashlib.sha256((output / "assets" / name).read_bytes()).hexdigest()[:12]
-        for name in ("site.css", "photo-viewer.js")
+        for name in (
+            "site.css", "photo-viewer.js",
+            "camera-control/still-life-regions.jpg", "camera-control/still-life-profile.jpg",
+        )
     }
     for path in output.rglob("*.html"):
         text = path.read_text(encoding="utf-8")
@@ -1938,7 +1941,7 @@ def selected_work(cards: list[Card]) -> str:
             f'<p>{html.escape(selection.summary)}</p></div></article>'
         )
     hdr = (
-        '<article class="home-work-card home-work-feature">'
+        '<article class="home-work-card home-work-feature home-app-card">'
         f'<a class="home-work-figure" href="{HDR_ROUTE}">'
         f'<img src="{HDR_HERO.display}" width="{HDR_HERO.width}" '
         f'height="{HDR_HERO.height}" loading="lazy" '
@@ -1951,10 +1954,11 @@ def selected_work(cards: list[Card]) -> str:
         "</div></article>"
     )
     matlab_measurement = (
-        '<article class="home-work-card home-work-feature">'
+        '<article class="home-work-card home-work-feature home-app-card">'
         f'<a class="home-work-figure" href="{MATLAB_MEASUREMENT_URL}">'
         f'<img src="/{MATLAB_MEASUREMENT_IMAGE}" width="1650" height="1140" loading="lazy" '
-        'alt="Color Measurement for MATLAB workspace showing generated spectra and chromaticity."></a>'
+        'alt="Color Measurement for MATLAB guiding a ColorChecker Classic measurement '
+        'with generated demo readings."></a>'
         '<div><p class="project-kind">MATLAB · instrument control · public beta</p>'
         f'<h3><a href="{MATLAB_MEASUREMENT_URL}">Color Measurement for MATLAB</a></h3>'
         '<p>Collect readings with scriptable instrument drivers and guided ColorChecker workflows. '
@@ -1987,17 +1991,18 @@ def selected_work(cards: list[Card]) -> str:
         + imaging
         + '</div><h2 id="tools-and-findings">Interactive color tools</h2>'
         + '<div class="home-work-grid home-tool-grid">'
-        + '<article class="home-work-card home-work-feature">'
+        + '<article class="home-work-card home-work-feature home-app-card">'
         + f'<a class="home-work-figure" href="{COMPARATOR_ROUTE}">'
         + f'<img src="{CALCULATOR_PREVIEW}" width="1200" height="630" '
         + f'alt="{html.escape(CALCULATOR_PREVIEW_ALT, quote=True)}" loading="lazy"></a>'
         + f'<div><h3><a href="{COMPARATOR_ROUTE}">CAM16 and Hellwig–Fairchild calculator</a></h3>'
         + '<p>I built a browser calculator to compare the two models. Change XYZ, '
         + 'the adopted white or viewing conditions and see the appearance values update.</p></div></article>'
-        + '<article class="home-work-card home-work-feature">'
+        + '<article class="home-work-card home-work-feature home-app-card">'
         + f'<a class="home-work-figure" href="{ATLAS_ROUTE}">'
-        + f'<img src="{ATLAS_PREVIEW}" width="2160" height="1500" '
-        + f'alt="{html.escape(ATLAS_PREVIEW_ALT, quote=True)}" loading="lazy"></a>'
+        + '<img src="/assets/color-atlas/04-prophoto-preview.png" width="2160" height="1500" '
+        + 'alt="Color Atlas showing a CIELAB hue and chroma grid with orange outlines '
+        + 'marking clipped sRGB previews." loading="lazy"></a>'
         + f'<div><h3><a href="{ATLAS_ROUTE}">Color Atlas</a></h3>'
         + '<p>My MATLAB app turns color models into explorable planes. Move through '
         + 'hue, lightness and chroma, and compare RGB gamut with screen-preview limits.</p></div></article>'
@@ -2087,10 +2092,13 @@ def reflective_feature() -> str:
 
 def hdr_video_tools_feature() -> str:
     return (
-        '<article class="home-work-card home-work-feature">'
+        '<article class="home-work-card home-work-feature home-app-card">'
         f'<a class="home-work-figure" href="{HDR_VIDEO_TOOLS_ROUTE}">'
+        '<picture><source srcset="/assets/hdr-video-tools/hdr-viewer.avif" '
+        'type="image/avif" width="2972" height="1996">'
         '<img src="/assets/hdr-video-tools/01-workspace.png" width="2100" height="1410" '
-        'loading="lazy" alt="HDR Video Tools showing a night scene, scopes, and a scan timeline."></a>'
+        'loading="lazy" alt="HDR Video Tools showing Night Harbor with an RGB Parade, '
+        'histogram, and scan timeline."></picture></a>'
         '<div><p class="project-kind">HDR inspection · signal analysis · macOS</p>'
         f'<h3><a href="{HDR_VIDEO_TOOLS_ROUTE}">HDR Video Tools</a></h3>'
         '<p>Inspect decoded signals, compare versions, and return to the exact '
@@ -2131,7 +2139,7 @@ def hdr_video_tools_page(site_dir: Path) -> str:
 def camera_control_feature() -> str:
     figure = CAMERA_CONTROL_FIGURES["REGIONS_APP_SHOT"]
     return (
-        '<article class="home-work-card home-work-feature">'
+        '<article class="home-work-card home-work-feature home-app-card">'
         f'<a class="home-work-figure" href="{CAMERA_CONTROL_ROUTE}">'
         f'<img src="/assets/camera-control/{figure["file"]}" '
         f'width="{figure["width"]}" height="{figure["height"]}" loading="lazy" '
