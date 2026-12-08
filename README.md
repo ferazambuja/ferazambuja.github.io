@@ -8,7 +8,7 @@ Mac toolkit for camera testing and image-quality analysis, with controlled
 iPhone and iPad capture through CameraPilot.
 
 [HDR Research App](https://github.com/ferazambuja/hdr-research),
-[HDR Video Tools](https://github.com/ferazambuja/hdr-video-tools-showcase), and
+[HDR Video Tools](https://github.com/ferazambuja/hdr-video-tools), and
 [Color Measurement for MATLAB](https://github.com/ferazambuja/colormeasure-matlab)
 maintain their own project pages. The portfolio links to them for current
 features and releases. The HDR Research and MATLAB lead images come from

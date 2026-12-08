@@ -42,7 +42,7 @@ HDR_PROJECT_IMAGE_ALT = (
     "rings and a gradient beside the stimulus inspector."
 )
 HDR_VIDEO_TOOLS_ROUTE = "/hdr-video-tools/"
-HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools-showcase"
+HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools"
 MATLAB_MEASUREMENT_URL = "https://github.com/ferazambuja/colormeasure-matlab"
 MATLAB_MEASUREMENT_IMAGE = "assets/color-measurement-matlab/measurement-workspace.jpg"
 CAMERA_CONTROL_ROUTE = "/camera-control/"
