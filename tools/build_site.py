@@ -2152,7 +2152,7 @@ def hdr_video_tools_page(site_dir: Path) -> str:
             "<h1>HDR Video Tools</h1>"
             f'<p class="lede">{description}</p>'
             f'<p class="tool-actions" id="availability"><a class="tool-button" href="{HDR_VIDEO_PROJECT_URL}">'
-            'Official project page</a></p>'
+            'Official project page</a><a href="#app-views">App views ↓</a></p>'
             f'<div class="prose">{body_html}</div>'
         ),
         canonical=HDR_VIDEO_TOOLS_ROUTE,
