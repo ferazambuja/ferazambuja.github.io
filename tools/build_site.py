@@ -35,6 +35,7 @@ AUTHOR = "Fernando Voltolini de Azambuja"
 COMPARATOR_REPO = "ferazambuja/cam16-hellwig-comparator"
 COMPARATOR_URL = f"https://github.com/{COMPARATOR_REPO}"
 HDR_ROUTE = "/hdr-platform/"
+HDR_VIDEO_TOOLS_ROUTE = "/hdr-video-tools/"
 CAMERA_CONTROL_ROUTE = "/camera-control/"
 CAMERA_CONTROL_FIGURES = {
     "CAMERA_APP_SHOT": {
@@ -913,6 +914,7 @@ def topbar(canonical: str, nav_active: str, sidebar: bool = False) -> str:
         ("/", "Home", "home"),
         (f"/{IMAGING.key}/", "Imaging", "imaging"),
         (HDR_ROUTE, "HDR platform", "hdr"),
+        (HDR_VIDEO_TOOLS_ROUTE, "HDR Video Tools", "hdr-video-tools"),
         (CAMERA_CONTROL_ROUTE, "Imaging app", "camera-control"),
         (REFLECTIVE_ROUTE, "Reflective display", "reflective"),
     ]
@@ -1411,6 +1413,9 @@ def build(
     pages_written += 1
     write(output / HDR_ROUTE.strip("/") / "index.html", hdr_page(site_dir))
     pages_written += 1
+    write(output / HDR_VIDEO_TOOLS_ROUTE.strip("/") / "index.html", hdr_video_tools_page(site_dir))
+    pages_written += 1
+    shutil.copytree(site_dir / "assets" / "hdr-video-tools", output / "assets" / "hdr-video-tools")
     write(output / CAMERA_CONTROL_ROUTE.strip("/") / "index.html", camera_control_page(site_dir))
     pages_written += 1
     camera_assets = output / "assets" / "camera-control"
@@ -2004,6 +2009,7 @@ def selected_work(cards: list[Card]) -> str:
     return (
         '<div class="home-work-grid">'
         + camera_control_feature()
+        + hdr_video_tools_feature()
         + hdr
         + reflective_feature()
         + imaging
@@ -2104,6 +2110,45 @@ def reflective_feature() -> str:
         'on a 133-color grid. I also built a renderer and tested where color predictions fail.</p>'
         f'<p class="project-action"><a href="{REFLECTIVE_ROUTE}">Read the visual case study →</a></p>'
         '</div></article>'
+    )
+
+
+def hdr_video_tools_feature() -> str:
+    return (
+        '<article class="home-work-card home-work-feature">'
+        f'<a class="home-work-figure" href="{HDR_VIDEO_TOOLS_ROUTE}">'
+        '<img src="/assets/hdr-video-tools/01-workspace.png" width="2100" height="1410" '
+        'loading="lazy" alt="HDR Video Tools showing a night scene, scopes, and a scan timeline."></a>'
+        '<div><p class="project-kind">HDR inspection · signal analysis · macOS</p>'
+        f'<h3><a href="{HDR_VIDEO_TOOLS_ROUTE}">HDR Video Tools</a></h3>'
+        '<p>Inspect decoded signals, compare versions, and return to the exact '
+        'pixels and frames behind a measurement.</p></div></article>'
+    )
+
+
+def hdr_video_tools_page(site_dir: Path) -> str:
+    description = (
+        "HDR Video Tools is a macOS app for inspecting, measuring, "
+        "and comparing HDR images and video."
+    )
+    body_html = render_markdown(
+        (site_dir / "hdr-video-tools.md").read_text(encoding="utf-8"),
+        doc_dir=PurePosixPath("."),
+        project=IMAGING,
+    )
+    return page(
+        title=f"HDR Video Tools · {AUTHOR}",
+        description=description,
+        body=(
+            "<h1>HDR Video Tools</h1>"
+            f'<p class="lede">{description}</p>'
+            f'<div class="prose">{body_html}</div>'
+        ),
+        canonical=HDR_VIDEO_TOOLS_ROUTE,
+        nav_active="hdr-video-tools",
+        depth_class="hdr-video-tools-page",
+        social_image="/assets/hdr-video-tools/01-workspace.png",
+        social_image_alt="HDR Video Tools showing a night scene, scopes, and a scan timeline.",
     )
 
 
