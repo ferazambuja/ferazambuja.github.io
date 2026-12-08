@@ -8,14 +8,15 @@ participant reported in one session record.
 
 ## Authoring a stimulus in physical units
 
-Start with a blank canvas or reuse a template. Arrange shapes, text, images,
-and video, then choose which properties stay fixed and which vary by condition.
+Start with a blank template or adapt a saved one. Arrange shapes, text, images,
+and video in the Template Editor. Reuse that layout across study cards and
+choose which objects stay fixed, vary by condition, or serve as response targets.
 For example, sweep a Gabor's contrast while holding its orientation, spatial
 frequency, and authored mean luminance fixed.
 
 - **Color and luminance.** Specify luminance in cd/m² and work in spaces such as
   CIE xyY, CIELAB, ICtCp, or JzAzBz.
-- **Size and viewing distance.** Size an object relative to the canvas, in
+- **Size and viewing distance.** Size an object relative to the stimulus area, in
   millimetres on the screen, or in degrees of visual angle. The app uses the
   display's calibrated physical scale and the observer's eye-to-screen
   distance to convert angular sizes to pixels. At a viewing distance of 60 cm,
@@ -37,6 +38,19 @@ scene, set clip trims where applicable, and generate pairs in both presentation
 orders to check for a side or order preference.
 
 <!-- MEDIA_COMPARISON -->
+
+## Present on a different display
+
+Use the Mac's display or put the fullscreen participant window on a separate
+SDR or HDR display while monitoring the run on the Mac. The template saves the
+aspect ratio of its stimulus area, called the canvas. Preserve that frame with
+surround where needed, or let the layout use the whole presentation area.
+
+Relative sizes follow the chosen area. A 20 mm target uses the participant
+display's ruler-calibrated pixel density to preserve its width across screens.
+Angular targets also use the study's viewing distance. Preview and check the
+new setup before collecting data. A smaller presentation area can clip a
+physically sized target.
 
 ## From authored units to pixels
 
