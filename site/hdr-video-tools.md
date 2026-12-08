@@ -2,7 +2,7 @@ It gives colorists, QC teams, and imaging engineers a workspace to examine decod
 
 Apple silicon · macOS 26 or later
 
-[Features](#features) · [App views](#app-views) · [Availability](#availability)
+[Features](#features) · [App views](#app-views) · [Official release page](https://github.com/ferazambuja/hdr-video-tools-showcase)
 
 ## Features
 
@@ -65,4 +65,4 @@ Native macOS captures using synthetic Night Harbor media.
 
 ## Availability
 
-HDR Video Tools is in development. Downloads, version requirements, and release notes will be published here when a public build is available.
+For public availability, macOS downloads, and release notes, see the [official HDR Video Tools release page](https://github.com/ferazambuja/hdr-video-tools-showcase).
