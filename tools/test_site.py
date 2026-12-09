@@ -24,6 +24,7 @@ from build_site import (
     ATLAS_ROUTE,
     ATLAS_URL,
     ATLAS_TITLE,
+    CAMERA_CONTROL_PROJECT_URL,
     CAMERA_CONTROL_ROUTE,
     CAMERA_TEST_SYSTEM_ROUTE,
     IMAGING,
@@ -620,6 +621,11 @@ def main() -> int:
         if SITE_URL + CAMERA_CONTROL_ROUTE not in (root / "sitemap.xml").read_text():
             failures.append("Capture Control page is missing from the sitemap")
         app_text = app.read_text(encoding="utf-8")
+        project_button = (
+            f'<a class="tool-button" href="{CAMERA_CONTROL_PROJECT_URL}">Official project page</a>'
+        )
+        if project_button not in app_text or f'href="{CAMERA_CONTROL_PROJECT_URL}/releases"' not in app_text:
+            failures.append("Capture Control is missing its public project or release link")
         if re.search(r"/(?:Users|home)/", app_text):
             failures.append("Capture Control exposes a local home-directory path")
 

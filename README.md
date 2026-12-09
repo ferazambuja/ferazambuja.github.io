@@ -9,8 +9,10 @@ measurements. The self-contained case study and its homepage thumbnail live in
 `site/camera-test-system/`.
 
 [Capture Control](https://ferazambuja.github.io/camera-control/) presents the
-Mac toolkit for camera testing and image-quality analysis, with controlled
-capture from a paired iPhone or iPad.
+Mac toolkit for camera testing and image-quality analysis, with standalone
+capture on iPhone and iPad and optional Mac pairing. See the
+[official project page](https://github.com/ferazambuja/capture-control-app) for
+release information.
 
 [HDR Research App](https://github.com/ferazambuja/hdr-research),
 [HDR Video Tools](https://github.com/ferazambuja/hdr-video-tools), and

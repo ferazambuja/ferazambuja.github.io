@@ -14,6 +14,7 @@ missing marker fails the build rather than emitting stale code.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import html
 import json
@@ -41,8 +42,15 @@ HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools"
 MATLAB_MEASUREMENT_URL = "https://github.com/ferazambuja/colormeasure-matlab"
 MATLAB_MEASUREMENT_IMAGE = "assets/color-measurement-matlab/measurement-colorchecker.jpg"
 CAMERA_CONTROL_ROUTE = "/camera-control/"
+CAMERA_CONTROL_PROJECT_URL = "https://github.com/ferazambuja/capture-control-app"
+CAMERA_CONTROL_STATISTICS_CSV = "still-life-channel-statistics.csv"
 CAMERA_TEST_SYSTEM_ROUTE = "/camera-test-system/"
 CAMERA_CONTROL_FIGURES = {
+    "MAC_PAIRED_LIVE_APP_SHOT": {
+        "file": "mac-paired-live-view.jpg", "width": 2033, "height": 1440,
+        "alt": "Capture Control on Mac showing a live color-chart view from the paired iPhone’s Main lens, with camera settings beside it.",
+        "caption": "The Mac shows the paired iPhone’s automatic preview beside staged shutter speed, ISO, and Bayer RAW + HEIC settings for the next still.",
+    },
     "REGIONS_APP_SHOT": {
         "file": "still-life-regions.jpg", "width": 2572, "height": 1716,
         "alt": "Capture Control showing selected regions on a generated still life with an orange, blue mug and a line across the black and ivory cards.",
@@ -51,12 +59,32 @@ CAMERA_CONTROL_FIGURES = {
     "PROFILE_APP_SHOT": {
         "file": "still-life-profile.jpg", "width": 2572, "height": 1716,
         "alt": "The still-life card edge next to a red-channel line profile that rises sharply at the boundary, with source coordinates and values in a table.",
-        "caption": "The red-channel profile steps from 0.23 to 0.89 across the card edge.",
+        "caption": "The red-channel profile steps from about 0.23 on the black card to 0.88 on the ivory card.",
     },
-    "LIVE_VIEW_APP_SHOT": {
-        "file": "camerapilot-live-view.jpg", "width": 2468, "height": 1435,
-        "alt": "The Mac Camera workspace shows a live color-chart view with Main lens, shutter and ISO controls.",
-        "caption": "Tethered Live View with lens, exposure, and output controls.",
+    "CAPTURE_SEQUENCE_APP_SHOT": {
+        "file": "capture-sequences.webp", "width": 2704, "height": 1848,
+        "alt": "Capture Sequences editor with a staged Bayer RAW and HEIC slanted-edge setup, lens choice, shutter speed, and ISO.",
+        "caption": "A capture sequence stages a slanted-edge test with repeatable camera settings.",
+    },
+    "IPHONE_CAMERA_APP_SHOT": {
+        "file": "iphone-camera-live.jpg", "width": 2868, "height": 1320,
+        "alt": "Capture Control on iPhone in landscape, showing Main Lens, a live ColorChecker view, focus tools, and the shutter button.",
+        "caption": "Standalone iPhone Camera with Main Lens, Live View, and focus tools.",
+    },
+    "DIFFERENCE_APP_SHOT": {
+        "file": "compare-developments.jpg", "width": 1700, "height": 1095,
+        "alt": "Signed luminance difference map with an orange-blue scale and per-channel statistics in Capture Control.",
+        "caption": "Warm and cool colors show the direction of the luminance difference.",
+    },
+    "PHOTON_TRANSFER_APP_SHOT": {
+        "file": "bayer-ptc.jpg", "width": 1500, "height": 967,
+        "alt": "Bayer photon transfer curves showing measured variance, descriptive fits, and a per-site result table.",
+        "caption": "Measured variance and descriptive fits for the four Bayer sites.",
+    },
+    "CHANNEL_REPORT_APP_SHOT": {
+        "file": "still-life-report.webp", "width": 1148, "height": 1485,
+        "alt": "Exported PDF page with native RGB histograms for ivory board and orange peel.",
+        "caption": "The exported PDF shows native RGB histograms for two regions.",
     },
 }
 REFLECTIVE_ROUTE = "/reflective-color-display/"
@@ -1416,10 +1444,13 @@ def build(
     write(case_output / "index.html", case_html.replace("</head>", case_head, 1))
     shutil.copyfile(case_source / "camera-remote.webp", case_output / "camera-remote.webp")
     pages_written += 1
+    camera_asset_source = site_dir / "assets" / "camera-control"
     camera_assets = output / "assets" / "camera-control"
     camera_assets.mkdir(parents=True)
     for figure in CAMERA_CONTROL_FIGURES.values():
-        shutil.copy2(site_dir / "assets" / "camera-control" / figure["file"], camera_assets / figure["file"])
+        shutil.copy2(camera_asset_source / figure["file"], camera_assets)
+    for name in ("still-life-profile.csv", CAMERA_CONTROL_STATISTICS_CSV):
+        shutil.copy2(camera_asset_source / name, camera_assets)
     matlab_preview = output / MATLAB_MEASUREMENT_IMAGE
     matlab_preview.parent.mkdir(parents=True)
     shutil.copy2(site_dir / MATLAB_MEASUREMENT_IMAGE, matlab_preview)
@@ -1924,14 +1955,21 @@ def project_landing(
     )
 
 
-def photo_viewer(src: str, alt: str, caption: str) -> str:
+def photo_viewer(src: str, alt: str, caption: str, *, show_original: bool = False) -> str:
+    image_url = html.escape(src, quote=True)
+    label = "Image preview" if show_original else "Full-size image"
+    original = (
+        f'<a id="photo-viewer-original" href="{image_url}" target="_blank" rel="noopener" '
+        'aria-label="Open original image in a new tab">Open original image</a>'
+        if show_original else ""
+    )
     return (
-        '<dialog class="photo-viewer" id="photo-viewer" aria-label="Full-size image" '
+        f'<dialog class="photo-viewer" id="photo-viewer" aria-label="{label}" '
         'aria-describedby="photo-viewer-caption">'
-        '<form method="dialog" class="photo-viewer-controls">'
+        f'<form method="dialog" class="photo-viewer-controls">{original}'
         '<button autofocus aria-label="Close image">Close ×</button></form>'
         '<figure><img id="photo-viewer-image" '
-        f'src="{html.escape(src, quote=True)}" alt="{html.escape(alt, quote=True)}">'
+        f'src="{image_url}" alt="{html.escape(alt, quote=True)}">'
         f'<figcaption id="photo-viewer-caption">{html.escape(caption)}</figcaption>'
         '</figure></dialog><script src="/assets/photo-viewer.js" defer></script>'
     )
@@ -2206,11 +2244,44 @@ def camera_control_feature() -> str:
         f'alt="{html.escape(figure["alt"], quote=True)}"></a>'
         '<div><p class="project-kind">Camera testing · Image analysis</p>'
         f'<h3><a href="{CAMERA_CONTROL_ROUTE}">Capture Control</a></h3>'
-        "<p>Analyze RAW images and compare imaging pipelines on the Mac. "
-        "Pair with an iPhone or iPad for remote Live View and repeatable capture.</p>"
-        f'<p class="project-action"><a href="{CAMERA_CONTROL_ROUTE}">'
-        "Explore Capture Control →</a></p></div></article>"
+        "<p>Analyze RAW images and compare imaging pipelines on Mac. Capture on "
+        "iPhone or iPad, or pair with the Mac for remote Live View and repeatable sequences.</p>"
+        f'<p class="project-action"><a href="{CAMERA_CONTROL_PROJECT_URL}">'
+        "Capture Control on GitHub →</a></p></div></article>"
     )
+
+
+def camera_control_statistics(site_dir: Path) -> str:
+    source = site_dir / "assets" / "camera-control" / CAMERA_CONTROL_STATISTICS_CSV
+    regions = {}
+    with source.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            regions.setdefault(row["region"], {})[row["channel"]] = row
+
+    metrics = (
+        ("count", "Pixels"),
+        ("min", "Minimum"),
+        ("max", "Maximum"),
+        ("mean", "Mean"),
+        ("spatial_sample_sd", "Spatial SD"),
+    )
+    tables = []
+    for region, channels in regions.items():
+        header = "".join(f'<th scope="col">{html.escape(channel)}</th>' for channel in channels)
+        rows = []
+        for key, label in metrics:
+            values = []
+            for sample in channels.values():
+                raw = sample[key]
+                value = f"{int(raw):,}" if key == "count" else f"{float(raw):.4f}"
+                values.append(f"<td>{value}</td>")
+            rows.append(f'<tr><th scope="row">{label}</th>{"".join(values)}</tr>')
+        tables.append(
+            f'<table><caption>{html.escape(region)}</caption>'
+            f'<thead><tr><th scope="col">Statistic</th>{header}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>'
+        )
+    return "".join(tables)
 
 
 def camera_control_page(site_dir: Path) -> str:
@@ -2219,34 +2290,35 @@ def camera_control_page(site_dir: Path) -> str:
         doc_dir=PurePosixPath("."),
         project=IMAGING,
     )
+    body_html = body_html.replace("<!-- CHANNEL_STATISTICS_TABLES -->", camera_control_statistics(site_dir))
+    hero_marker = "MAC_PAIRED_LIVE_APP_SHOT"
     for marker, figure in CAMERA_CONTROL_FIGURES.items():
         src = f'/assets/camera-control/{figure["file"]}'
         caption = figure["caption"]
+        loading = 'fetchpriority="high"' if marker == hero_marker else 'loading="lazy"'
         body_html = body_html.replace(
             f"<!-- {marker} -->",
             '<figure class="hdr-shot">'
             f'<a href="{src}" data-photo-viewer data-photo-caption="{html.escape(caption, quote=True)}">'
             f'<img src="{src}" width="{figure["width"]}" height="{figure["height"]}" '
-            f'alt="{html.escape(figure["alt"], quote=True)}" loading="lazy"></a>'
+            f'alt="{html.escape(figure["alt"], quote=True)}" {loading}></a>'
             f'<figcaption>{html.escape(caption)}</figcaption></figure>',
         )
-    first = CAMERA_CONTROL_FIGURES["REGIONS_APP_SHOT"]
+    first = CAMERA_CONTROL_FIGURES[hero_marker]
     preview = f'/assets/camera-control/{first["file"]}'
+    description = (
+        "Run repeatable tests from Mac with an iPhone or iPad over Wi-Fi. "
+        "Shoot manually on either device. Analyze RAW and processed images offline on Mac."
+    )
     return page(
-        title=f"Capture Control: Mac imaging workspace · {AUTHOR}",
-        description=(
-            "Camera testing and image-quality analysis on macOS, with controlled "
-            "capture from a paired iPhone or iPad."
-        ),
+        title=f"Capture Control · {AUTHOR}",
+        description=description,
         body=(
             "<h1>Capture Control</h1>"
-            '<p class="lede">Camera testing and image-quality analysis on macOS.</p>'
-            + project_actions(
-                ("Camera and image tests", "#camera-and-image-tests"),
-                ("iPhone and iPad capture", "#camerapilot-for-iphone-and-ipad"),
-            )
+            f'<p class="lede">{description}</p>'
+            + project_actions(("Releases", "#releases"), project_url=CAMERA_CONTROL_PROJECT_URL)
             + f'<div class="prose">{body_html}</div>'
-            + photo_viewer(preview, first["alt"], first["caption"])
+            + photo_viewer(preview, first["alt"], first["caption"], show_original=True)
         ),
         canonical=CAMERA_CONTROL_ROUTE,
         nav_active="camera-control",
