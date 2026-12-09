@@ -2067,15 +2067,15 @@ def selected_work(cards: list[Card]) -> str:
     return (
         '<div class="home-work-grid">'
         '<article class="home-work-card home-result-card camera-test-system-feature">'
-        f'<a class="home-work-figure" href="{CAMERA_TEST_SYSTEM_ROUTE}">'
-        f'<img src="{CAMERA_TEST_SYSTEM_ROUTE}camera-remote.webp" width="1265" height="712" loading="lazy" '
-        'alt="Pi Camera Remote showing a live camera view of the test chart and exposure and focus controls."></a>'
+        '<div class="home-work-figure">'
+        f'<img src="{CAMERA_TEST_SYSTEM_ROUTE}camera-remote.webp" width="1210" height="460" loading="lazy" '
+        'alt="Pi Camera Remote showing a live camera view of the test chart and exposure and focus controls."></div>'
         '<div><p class="project-kind">Raspberry Pi · C++ · libcamera</p>'
-        f'<h3><a href="{CAMERA_TEST_SYSTEM_ROUTE}">Building a camera test system</a></h3>'
-        '<p>I built a camera test bench that operators can use from a browser and scripts can run '
-        'repeatably. Testing showed why an experimental C++ auto-exposure controller was slow to '
-        'brighten the image after the risk of clipping had passed.</p>'
-        f'<p class="project-action"><a href="{CAMERA_TEST_SYSTEM_ROUTE}">Read the camera engineering case study →</a></p>'
+        f'<h3><a class="case-study-link" href="{CAMERA_TEST_SYSTEM_ROUTE}">Building a camera test system</a></h3>'
+        '<p>I built a camera test bench for browser control and repeatable scripted capture. '
+        'In all six trials, the experimental C++ controller held an earlier exposure reduction '
+        'through the end of the run and finished below its brightness target.</p>'
+        '<p class="project-action" aria-hidden="true">Read the case study →</p>'
         '</div></article>'
         + camera_control_feature()
         + hdr_video_tools_feature()
