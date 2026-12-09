@@ -41,7 +41,7 @@
   .print-byline { display: none; }
   .hero, .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4.5vw, 68px); }
   .hero { align-items: center; padding-block: clamp(36px, 6vw, 80px); }
-  .two-col { align-items: start; }
+  .two-col { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; }
   h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.08; letter-spacing: -.042em; }
   h1 { font-size: clamp(2.65rem, 4.6vw, 4.7rem); margin: 0 0 .34em; max-width: 15ch; }
   h2 { margin: 0 0 .4em; font-size: clamp(2rem, 3.25vw, 3.2rem); }
@@ -72,10 +72,14 @@
   .plot-data td { font-variant-numeric: tabular-nums; }
   .plot-scroll-hint { margin: .34rem 0; font-size: .86rem; color: var(--subtle); }
   .foot { padding-block: 1.35rem 2.4rem; color: var(--subtle); font-size: .88rem; }
+  @media (max-width: 68rem) {
+    .two-col { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .chapter .prose { max-width: 68ch; }
+  }
   @media (max-width: 52rem) {
     body { font-size: 16px; }
     .wrap { width: calc(100% - 36px); }
-    .hero, .two-col { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .lamp-example { grid-template-columns: minmax(0, 1fr); }
     .patch-pair { max-width: 15rem; }
     .plot-graphic { display: none; }
