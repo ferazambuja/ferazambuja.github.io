@@ -1435,8 +1435,8 @@ def build(
     case_html = case_html.replace(
         "<!-- PROJECT_ACTIONS -->",
         project_actions(
-            ("System design", "#remote-capture"), ("Exposure validation", "#exposure"),
-            ("RAW measurements", "#raw"), ("White balance", "#white-balance"),
+            ("Exposure recovery", "#exposure"), ("RAW response", "#raw"),
+            ("Test method", "#remote-capture"),
         ),
         1,
     )
@@ -2070,11 +2070,11 @@ def selected_work(cards: list[Card]) -> str:
         '<div class="home-work-figure">'
         f'<img src="{CAMERA_TEST_SYSTEM_ROUTE}camera-remote.webp" width="1210" height="460" loading="lazy" '
         'alt="Pi Camera Remote showing a live camera view of the test chart and exposure and focus controls."></div>'
-        '<div><p class="project-kind">Raspberry Pi · C++ · libcamera</p>'
-        f'<h3><a class="case-study-link" href="{CAMERA_TEST_SYSTEM_ROUTE}">Building a camera test system</a></h3>'
-        '<p>I built a camera test bench for browser control and repeatable scripted capture. '
-        'In all six trials, the experimental C++ controller held an earlier exposure reduction '
-        'through the end of the run and finished below its brightness target.</p>'
+        '<div><p class="project-kind">Raspberry Pi Camera Module 3 · libcamera</p>'
+        f'<h3><a class="case-study-link" href="{CAMERA_TEST_SYSTEM_ROUTE}">Measuring exposure on the IMX708</a></h3>'
+        '<p>I measured Bayer RAW response to shutter time and tested an experimental C++ '
+        'auto-exposure controller. It finished below its brightness target in all six '
+        'changing-light trials.</p>'
         '<p class="project-action" aria-hidden="true">Read the case study →</p>'
         '</div></article>'
         + camera_control_feature()
