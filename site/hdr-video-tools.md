@@ -15,9 +15,9 @@ In development · Apple silicon · macOS 26 or later
 
 **Up next.** I’m making RGB histogram overlap and paused 10-bit signal range easier to read, and clarifying how to preview a finding, locate it on the timeline, or reopen its exact frame.
 
-**Planned.** I’m extending the Dolby Vision and HDR10+ histories so you can compare metadata with decoded picture measurements when the method, area and time span match.
+**Planned.** I plan to extend the Dolby Vision and HDR10+ histories so you can compare metadata with decoded picture measurements when the method, area and time span match.
 
-**In exploration.** I’m testing whether a banding cue can reliably point to affected areas in HDR still images and paused frames and studying how HDR metadata affects highlights and color in matched reference renders.
+**In exploration.** I’m testing whether a banding cue can reliably point to affected areas in HDR still images and paused frames. I’m also studying how HDR metadata affects highlights and color in matched reference renders.
 
 [See the full image quality roadmap on GitHub](https://github.com/ferazambuja/hdr-video-tools#image-quality-roadmap)
 
