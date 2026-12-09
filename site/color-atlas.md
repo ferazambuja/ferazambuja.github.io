@@ -5,7 +5,7 @@ conditions change the colors a model calculates? Color Atlas is an interactive
 MATLAB app that makes these relationships visible as grids of color. Select
 a slice, move through it, and inspect the calculated values of any tile.
 
-<p class="tool-actions"><a class="tool-button" href="https://github.com/ferazambuja/color-atlas">Get the MATLAB app and source code</a></p>
+<!-- PROJECT_ACTIONS -->
 
 Color Atlas began as a graduate coursework project in 2024 with my classmates
 Nima Rabbanifar and Soroush Shahbaznejad. For version 2, I fixed a few issues

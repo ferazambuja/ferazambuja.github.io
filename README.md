@@ -10,7 +10,7 @@ measurements. The self-contained case study and its homepage thumbnail live in
 
 [Capture Control](https://ferazambuja.github.io/camera-control/) presents the
 Mac toolkit for camera testing and image-quality analysis, with controlled
-iPhone and iPad capture through CameraPilot.
+capture from a paired iPhone or iPad.
 
 [HDR Research App](https://github.com/ferazambuja/hdr-research),
 [HDR Video Tools](https://github.com/ferazambuja/hdr-video-tools), and

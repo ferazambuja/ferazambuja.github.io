@@ -1,0 +1,89 @@
+.topbar {
+  background: color-mix(in srgb, var(--bg, var(--paper, #f5f2eb)) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--rule, var(--line, #d9d4c9));
+}
+
+.topbar .topbar-inner {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0.7rem 1.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: normal;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+}
+
+.topbar .wordmark {
+  font-weight: 620;
+  letter-spacing: -0.011em;
+  color: var(--ink, var(--text, #15191f));
+  text-decoration: none;
+}
+
+.topbar .topnav { display: flex; gap: 1.1rem; font-size: 0.94rem; flex-wrap: nowrap; }
+.topbar .topnav a { color: var(--ink-soft, var(--muted, var(--subtle, #505965))); text-decoration: none; white-space: nowrap; }
+.topbar .topnav a:hover, .topbar .topnav a.active { color: var(--ink, var(--text, #15191f)); }
+.topbar .topnav a.active { font-weight: 560; text-decoration: none; }
+
+/* Scripted, so it is written by the same script that reads the stored choice:
+   a control rendered in static markup would be visible and inert wherever
+   JavaScript is off, promising a switch the page cannot honor. */
+.theme-toggle {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  color: var(--ink-soft, var(--muted, var(--subtle, #505965)));
+  background: transparent;
+  border: 1px solid var(--rule, var(--line, #d9d4c9));
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1;
+}
+.theme-toggle:hover { color: var(--ink, var(--text, #15191f)); border-color: var(--ink-faint, var(--muted, var(--subtle, #5f6570))); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent, var(--green, #156f72)); outline-offset: 2px; }
+.theme-toggle svg { width: 1.05rem; height: 1.05rem; display: block; }
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  margin: 1.5rem 0 0;
+}
+
+.tool-button {
+  display: inline-flex;
+  min-height: 2.7rem;
+  align-items: center;
+  padding: 0.55rem 0.95rem;
+  color: var(--bg, var(--paper, #f5f2eb));
+  background: var(--ink, var(--text, #15191f));
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.tool-button:hover { background: var(--accent, var(--green, #156f72)); }
+
+@media (max-width: 74rem) {
+  .topbar .topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+  }
+  .topbar .wordmark { grid-column: 1; grid-row: 1; }
+  .theme-toggle { grid-column: 2; grid-row: 1; margin-left: 0; }
+  .topbar .topnav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0.35rem 1rem; }
+  .topbar .topnav a { white-space: nowrap; }
+}
+
+@media (max-width: 42rem) {
+  .topbar .topbar-inner { padding-inline: 1rem; }
+}

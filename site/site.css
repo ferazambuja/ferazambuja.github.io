@@ -125,54 +125,11 @@ a:hover { text-decoration-thickness: 2px; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(8px);
-  border-bottom: 1px solid var(--rule);
 }
 
-.topbar-inner {
-  max-width: 78rem;
-  margin: 0 auto;
-  padding: 0.7rem 1.5rem;
-  display: flex;
-  align-items: baseline;
-  gap: 1.5rem;
+@media (max-width: 74rem) {
+  .topbar { position: static; }
 }
-
-.wordmark {
-  font-weight: 620;
-  letter-spacing: -0.011em;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.topnav { display: flex; gap: 1.1rem; font-size: 0.94rem; }
-.topnav a { color: var(--ink-soft); text-decoration: none; }
-.topnav a:hover, .topnav a.active { color: var(--ink); }
-.topnav a.active { font-weight: 560; }
-
-/* Scripted, so it is written by the same script that reads the stored choice:
-   a control rendered in static markup would be visible and inert wherever
-   JavaScript is off, promising a switch the page cannot honor. */
-.theme-toggle {
-  margin-left: auto;
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  padding: 0;
-  color: var(--ink-soft);
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  cursor: pointer;
-  line-height: 1;
-}
-.theme-toggle:hover { color: var(--ink); border-color: var(--ink-faint); }
-.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.theme-toggle svg { width: 1.05rem; height: 1.05rem; display: block; }
 
 .sitefoot {
   border-top: 1px solid var(--rule);
@@ -544,27 +501,6 @@ pre code { background: none; padding: 0; }
 .tool-copy > p { color: var(--ink-soft); }
 .tool-copy details { margin-top: 1.2rem; color: var(--ink-soft); }
 .tool-copy summary { cursor: pointer; color: var(--ink); font-weight: 620; }
-
-.tool-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.1rem;
-  margin: 1.5rem 0 0;
-}
-
-.tool-button {
-  display: inline-flex;
-  min-height: 2.7rem;
-  align-items: center;
-  padding: 0.55rem 0.95rem;
-  color: var(--bg);
-  background: var(--ink);
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 650;
-}
-.tool-button:hover { background: var(--accent); }
 
 .model-example {
   min-width: 0;
@@ -1024,14 +960,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
   overflow: auto;
 }
 
-.jumpline {
-  margin: -1rem 0 2rem;
-  font-size: 0.92rem;
-}
-.jumpline a { text-decoration: none; font-weight: 560; }
-.jumpline a::after { content: " \2193"; }
-.jumpline a:hover { text-decoration: underline; }
-
 /* ---------- implementation index ---------- */
 
 .impl-index { margin-top: 2.5rem; }
@@ -1080,17 +1008,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 /* ---------- small screens ---------- */
 
 @media (max-width: 62rem) {
-  .topbar { position: static; }
-  .topbar-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.55rem 0.75rem;
-  }
-  .wordmark { grid-column: 1; grid-row: 1; }
-  .theme-toggle { grid-column: 2; grid-row: 1; margin-left: 0; }
-  .topnav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 0.35rem 1rem; }
-  .topnav a { white-space: nowrap; }
   /* Content first: a phone reader should meet the work, not 26 nav links.
      The track stays minmax(0, 1fr) -- that lower bound is what stops the
      column from sizing to its widest child and overflowing the viewport. */
@@ -1117,7 +1034,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 @media (max-width: 42rem) {
-  .topbar-inner { padding-inline: 1rem; }
   .layout-plain, .layout-with-sidebar { padding-inline: 1rem; }
   .home-work-grid { grid-template-columns: 1fr; }
   .home h1 { font-size: clamp(2.35rem, 8vw, 3rem); }

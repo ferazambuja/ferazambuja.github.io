@@ -15,7 +15,7 @@ difference maps.
 
 <!-- PROFILE_APP_SHOT -->
 
-## CameraPilot for iPhone and iPad
+## Capture on iPhone and iPad {#camerapilot-for-iphone-and-ipad}
 
 Set shutter speed and ISO on the device, or pair with the Mac for Live View,
 remote shutter, and repeatable capture sequences. The Mac saves the originals
@@ -23,5 +23,4 @@ for analysis. Settings and file formats depend on the device and lens.
 
 <!-- LIVE_VIEW_APP_SHOT -->
 
-**In development.** Capture Control targets macOS 14+. CameraPilot targets
-iOS and iPadOS 17+.
+**In development.** Capture Control targets macOS 14+ and iOS and iPadOS 17+.

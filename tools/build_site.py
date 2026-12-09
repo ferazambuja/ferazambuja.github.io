@@ -868,13 +868,17 @@ def parse_cards(readme: str) -> list[Card]:
 # --------------------------------------------------------------------------
 
 
+PORTFOLIO_CHROME = '<link rel="stylesheet" href="/assets/portfolio-chrome.css">'
+
+
 def topbar(canonical: str, nav_active: str, sidebar: bool = False) -> str:
     nav_items = [
         ("/", "Home", "home"),
+        (CAMERA_TEST_SYSTEM_ROUTE, "Camera test system", "camera-test-system"),
+        (CAMERA_CONTROL_ROUTE, "Capture Control", "camera-control"),
         (f"/{IMAGING.key}/", "Imaging", "imaging"),
         (HDR_ROUTE, "HDR Research", "hdr"),
         (HDR_VIDEO_TOOLS_ROUTE, "HDR Video Tools", "hdr-video-tools"),
-        (CAMERA_CONTROL_ROUTE, "Imaging app", "camera-control"),
         (REFLECTIVE_ROUTE, "Reflective display", "reflective"),
     ]
     nav_links = []
@@ -896,6 +900,20 @@ def topbar(canonical: str, nav_active: str, sidebar: bool = False) -> str:
         f'<nav class="topnav" aria-label="Portfolio">{nav}</nav>'
         '</div></header>'
     )
+
+
+def project_actions(
+    *shortcuts: tuple[str, str], project_url: str = "", section_id: str = ""
+) -> str:
+    links = []
+    if project_url:
+        links.append(
+            f'<a class="tool-button" href="{html.escape(project_url, quote=True)}">Official project page</a>'
+        )
+    for label, fragment in shortcuts:
+        links.append(f'<a href="{html.escape(fragment, quote=True)}">{html.escape(label)} ↓</a>')
+    anchor = f' id="{html.escape(section_id, quote=True)}"' if section_id else ""
+    return f'<p class="tool-actions"{anchor}>{"".join(links)}</p>'
 
 
 def page(
@@ -941,6 +959,7 @@ def page(
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{SITE_URL}{canonical}">
 {social_meta}<meta name="twitter:card" content="{twitter_card}">
+{PORTFOLIO_CHROME}
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/highlight.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -1107,6 +1126,7 @@ def build_reflective_color(site_dir: Path, output: Path) -> int:
                 f'<link rel="canonical" href="{SITE_URL}{route}">\n'
                 f'<meta property="og:url" content="{SITE_URL}{route}">\n'
                 '<link rel="stylesheet" href="/assets/reflective-shell.css">\n'
+                + PORTFOLIO_CHROME
                 + THEME_BOOTSTRAP
             )
             if 'name="twitter:card"' not in text:
@@ -1381,7 +1401,19 @@ def build(
     case_source = site_dir / camera_test_system
     case_output = output / camera_test_system
     case_html = (case_source / "index.html").read_text(encoding="utf-8")
-    write(case_output / "index.html", case_html.replace("</head>", THEME_BOOTSTRAP + "\n</head>", 1))
+    case_html = case_html.replace(
+        "<!-- PORTFOLIO_TOPBAR -->", topbar(CAMERA_TEST_SYSTEM_ROUTE, "camera-test-system"), 1
+    )
+    case_html = case_html.replace(
+        "<!-- PROJECT_ACTIONS -->",
+        project_actions(
+            ("System design", "#remote-capture"), ("Exposure validation", "#exposure"),
+            ("RAW measurements", "#raw"), ("White balance", "#white-balance"),
+        ),
+        1,
+    )
+    case_head = f"{PORTFOLIO_CHROME}\n{THEME_BOOTSTRAP}\n</head>"
+    write(case_output / "index.html", case_html.replace("</head>", case_head, 1))
     shutil.copyfile(case_source / "camera-remote.webp", case_output / "camera-remote.webp")
     pages_written += 1
     camera_assets = output / "assets" / "camera-control"
@@ -1406,6 +1438,7 @@ def build(
     )
     pages_written += 1
     shutil.copy2(site_dir / "site.css", output / "assets" / "site.css")
+    shutil.copy2(site_dir / "portfolio-chrome.css", output / "assets" / "portfolio-chrome.css")
     shutil.copy2(site_dir / "theme.js", output / "assets" / "theme.js")
     shutil.copy2(site_dir / "photo-viewer.js", output / "assets" / "photo-viewer.js")
     shutil.copytree(site_dir / "social", output / "assets" / "social")
@@ -1424,7 +1457,7 @@ def build(
     asset_versions = {
         f"/assets/{name}": hashlib.sha256((output / "assets" / name).read_bytes()).hexdigest()[:12]
         for name in (
-            "site.css", "photo-viewer.js",
+            "site.css", "portfolio-chrome.css", "photo-viewer.js",
             "camera-control/still-life-regions.jpg", "camera-control/still-life-profile.jpg",
             "hdr-video-tools/01-workspace.png", "hdr-video-tools/hdr-viewer.avif",
             "hdr-video-tools/hdr-scope-panels.avif", "hdr-video-tools/hdr-comparison-panels.avif",
@@ -1694,7 +1727,8 @@ def comparator_page(comparator_root: Path, docs: dict) -> str:
         '<p class="lede">Compare what standard CAM16 and the 2022 '
         'Hellwig–Fairchild proposal predict for the same XYZ stimulus and '
         'viewing conditions. The calculation runs in your browser.</p>'
-        '<div class="calculator-grid">'
+        + project_actions(("Calculator", "#cam16-calculator"), project_url=COMPARATOR_URL)
+        + '<div class="calculator-grid">'
         '<form id="cam16-calculator" class="calculator-form">'
         '<h2>Inputs</h2>'
         '<p>Enter the stimulus, adopted white, and background on the same scale; '
@@ -1760,8 +1794,6 @@ def comparator_page(comparator_root: Path, docs: dict) -> str:
         'brightness and chroma and a lower one for colorfulness. '
         '<a href="/imaging/studies/color-model-equation-audit/">See the equation '
         'study</a> for the equations and fit results.</p>'
-        f'<p><a href="{COMPARATOR_URL}">View the implementation and numerical '
-        'checks on GitHub.</a></p>'
         '</section></div>'
         '<aside class="related-tool"><strong>Explore a whole plane of color.</strong> '
         f'<a href="{ATLAS_ROUTE}">Color Atlas</a> starts with appearance '
@@ -1859,9 +1891,10 @@ def project_landing(
     body = (
         f'<h1>{html.escape(project.title)}</h1>'
         f'<p class="lede">{html.escape(project.tagline)}</p>'
-        '<p class="jumpline"><a href="#how-it-is-computed">'
-        "Skip to reference implementations</a></p>"
-        f'<div class="prose">{intro}</div>'
+        + project_actions(
+            ("Reference implementations", "#how-it-is-computed"), project_url=project.repo_url
+        )
+        + f'<div class="prose">{intro}</div>'
         f"{''.join(sections_html)}"
         f"{comparator_feature(comparator_root)}"
         f"{atlas_feature()}"
@@ -2001,9 +2034,9 @@ def selected_work(cards: list[Card]) -> str:
         'alt="Pi Camera Remote showing a live camera view of the test chart and exposure and focus controls."></a>'
         '<div><p class="project-kind">Raspberry Pi · C++ · libcamera</p>'
         f'<h3><a href="{CAMERA_TEST_SYSTEM_ROUTE}">Building a camera test system</a></h3>'
-        '<p>I built an IMX708 test bench that shares camera controls between a browser and scripts. '
-        'Repeatable light changes showed why an experimental C++ controller stayed below target '
-        'after the highlights cleared.</p>'
+        '<p>I built a camera test bench that operators can use from a browser and scripts can run '
+        'repeatably. Testing showed why an experimental C++ auto-exposure controller was slow to '
+        'brighten the image after the risk of clipping had passed.</p>'
         f'<p class="project-action"><a href="{CAMERA_TEST_SYSTEM_ROUTE}">Read the camera engineering case study →</a></p>'
         '</div></article>'
         + camera_control_feature()
@@ -2060,6 +2093,11 @@ def atlas_page(site_dir: Path, docs: dict) -> str:
         raise SystemExit("Color Atlas page title differs from its navigation title")
     rendered = render_markdown(
         body_md, doc_dir=PurePosixPath("."), project=IMAGING
+    )
+    rendered = rendered.replace(
+        "<!-- PROJECT_ACTIONS -->",
+        project_actions(("App views", "#reading-a-slice-of-color"), project_url=ATLAS_URL),
+        1,
     )
 
     def figure(match: re.Match[str]) -> str:
@@ -2147,9 +2185,8 @@ def hdr_video_tools_page(site_dir: Path) -> str:
         body=(
             "<h1>HDR Video Tools</h1>"
             f'<p class="lede">{description}</p>'
-            f'<p class="tool-actions" id="availability"><a class="tool-button" href="{HDR_VIDEO_PROJECT_URL}">'
-            'Official project page</a><a href="#app-views">App views ↓</a></p>'
-            f'<div class="prose">{body_html}</div>'
+            + project_actions(("App views", "#app-views"), project_url=HDR_VIDEO_PROJECT_URL, section_id="availability")
+            + f'<div class="prose">{body_html}</div>'
         ),
         canonical=HDR_VIDEO_TOOLS_ROUTE,
         nav_active="hdr-video-tools",
@@ -2170,9 +2207,9 @@ def camera_control_feature() -> str:
         '<div><p class="project-kind">Camera testing · Image analysis</p>'
         f'<h3><a href="{CAMERA_CONTROL_ROUTE}">Capture Control</a></h3>'
         "<p>Analyze RAW images and compare imaging pipelines on the Mac. "
-        "CameraPilot adds remote live view and repeatable iPhone or iPad capture.</p>"
+        "Pair with an iPhone or iPad for remote Live View and repeatable capture.</p>"
         f'<p class="project-action"><a href="{CAMERA_CONTROL_ROUTE}">'
-        "Explore the imaging app →</a></p></div></article>"
+        "Explore Capture Control →</a></p></div></article>"
     )
 
 
@@ -2199,12 +2236,16 @@ def camera_control_page(site_dir: Path) -> str:
         title=f"Capture Control: Mac imaging workspace · {AUTHOR}",
         description=(
             "Camera testing and image-quality analysis on macOS, with controlled "
-            "iPhone and iPad capture through CameraPilot."
+            "capture from a paired iPhone or iPad."
         ),
         body=(
             "<h1>Capture Control</h1>"
             '<p class="lede">Camera testing and image-quality analysis on macOS.</p>'
-            f'<div class="prose">{body_html}</div>'
+            + project_actions(
+                ("Camera and image tests", "#camera-and-image-tests"),
+                ("iPhone and iPad capture", "#camerapilot-for-iphone-and-ipad"),
+            )
+            + f'<div class="prose">{body_html}</div>'
             + photo_viewer(preview, first["alt"], first["caption"])
         ),
         canonical=CAMERA_CONTROL_ROUTE,
@@ -2249,10 +2290,9 @@ def hdr_page(site_dir: Path) -> str:
             "<h1>HDR Research App</h1>"
             '<p class="lede">Design, rehearse, and run visual perception studies on SDR and HDR displays.</p>'
             '<p class="tool-platform">macOS 26+ · In development</p>'
-            f'<p class="tool-actions"><a class="tool-button" href="{HDR_PROJECT_URL}">Official project page</a>'
-            '<a href="#engineering-case-study">Engineering case study ↓</a></p>'
-            f'{hdr_figure(HDR_HERO, hero=True)}'
-            f'<div class="prose hdr">{body_html}</div>'
+            + project_actions(("Engineering case study", "#engineering-case-study"), project_url=HDR_PROJECT_URL)
+            + hdr_figure(HDR_HERO, hero=True)
+            + f'<div class="prose hdr">{body_html}</div>'
         ),
         canonical=HDR_ROUTE,
         nav_active="hdr",

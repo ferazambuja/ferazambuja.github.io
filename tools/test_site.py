@@ -25,12 +25,15 @@ from build_site import (
     ATLAS_URL,
     ATLAS_TITLE,
     CAMERA_CONTROL_ROUTE,
+    CAMERA_TEST_SYSTEM_ROUTE,
     IMAGING,
     PROFILE_ASSETS,
     SITE_URL,
 )
 
 LINK = re.compile(r'(?:href|src)="([^"]+)"')
+PORTFOLIO_NAV = re.compile(r'<nav class="topnav" aria-label="Portfolio">(.*?)</nav>', re.S)
+NAV_LINK = re.compile(r'<a href="([^"]+)"[^>]*>([^<]+)</a>')
 ID = re.compile(r'\bid="([^"]+)"')
 IMAGE = re.compile(r'<img\b(?P<attrs>[^>]*)>', re.S)
 ALT = re.compile(r'\balt="(?P<value>[^"]*)"')
@@ -118,6 +121,16 @@ def main() -> int:
         print("no pages built", file=sys.stderr)
         return 1
 
+    home = root / "index.html"
+    home_text = home.read_text(encoding="utf-8") if home.is_file() else ""
+    home_nav = PORTFOLIO_NAV.search(home_text)
+    expected_nav = NAV_LINK.findall(home_nav[1]) if home_nav else []
+    for entry in (
+        (CAMERA_TEST_SYSTEM_ROUTE, "Camera test system"), (CAMERA_CONTROL_ROUTE, "Capture Control")
+    ):
+        if entry not in expected_nav:
+            failures.append(f"portfolio navigation is missing {entry[1]}")
+
     internal = 0
     external = 0
     checked_excerpts = 0
@@ -126,8 +139,11 @@ def main() -> int:
     for page in pages:
         rel = page.relative_to(root)
         text = page.read_text(encoding="utf-8")
+        nav = PORTFOLIO_NAV.search(text)
+        if not nav or NAV_LINK.findall(nav[1]) != expected_nav:
+            failures.append(f"{rel}: navigation differs from the portfolio homepage")
         page_ids = set(ID.findall(text))
-        for asset in ("site.css", "photo-viewer.js"):
+        for asset in ("site.css", "portfolio-chrome.css", "photo-viewer.js"):
             route = f"/assets/{asset}"
             if route in text:
                 version = hashlib.sha256((root / route.lstrip("/")).read_bytes()).hexdigest()[:12]
@@ -250,6 +266,7 @@ def main() -> int:
         "index.html",
         "imaging/index.html",
         "assets/site.css",
+        "assets/portfolio-chrome.css",
         "assets/theme.js",
         ".nojekyll",
     ]
@@ -564,7 +581,7 @@ def main() -> int:
                 failures.append(
                     f"browser calculator is missing reader guidance: {required_text!r}"
                 )
-        if f'<a href="{COMPARATOR_URL}">' not in calculator_text:
+        if not re.search(rf'<a\b[^>]*\bhref="{re.escape(COMPARATOR_URL)}"[^>]*>Official project page</a>', calculator_text):
             failures.append("browser calculator does not give readers a clear repository link")
         if any(term in calculator_text for term in process_copy):
             failures.append("browser calculator exposes stale or process-focused test wording")
