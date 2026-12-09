@@ -2162,7 +2162,7 @@ def hdr_video_tools_feature() -> str:
         'histogram, and scan timeline."></picture></a>'
         '<div><p class="project-kind">HDR inspection · signal analysis · macOS</p>'
         f'<h3><a href="{HDR_VIDEO_TOOLS_ROUTE}">HDR Video Tools</a></h3>'
-        '<p>Inspect decoded signals, compare versions, and return to the exact '
+        '<p>Inspect HDR still images and video, compare versions, and return to the exact '
         'pixels and frames behind a measurement.</p>'
         f'<p class="project-action"><a href="{HDR_VIDEO_PROJECT_URL}">HDR Video Tools on GitHub →</a></p>'
         '</div></article>'
@@ -2172,7 +2172,7 @@ def hdr_video_tools_feature() -> str:
 def hdr_video_tools_page(site_dir: Path) -> str:
     description = (
         "HDR Video Tools is a macOS app for inspecting, measuring, "
-        "and comparing HDR images and video."
+        "and comparing HDR still images and video."
     )
     body_html = render_markdown(
         (site_dir / "hdr-video-tools.md").read_text(encoding="utf-8"),

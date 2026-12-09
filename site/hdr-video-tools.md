@@ -8,7 +8,7 @@ In development · Apple silicon · macOS 26 or later
 ## Features
 
 - **Inspect the decoded signal.** Use scopes, pixel probes and region measurements to see where highlights and colors land.
-- **Compare versions.** Use linked A/B views to examine luminance differences and ΔEITP maps across compatible images or frames.
+- **Compare versions.** Use linked A/B views to examine luminance differences and ΔEITP maps across compatible still images or matched paused video frames.
 - **Scan and revisit findings.** Measure a whole file or a selected interval, save your findings, and jump back to measured frames.
 
 ## App views
