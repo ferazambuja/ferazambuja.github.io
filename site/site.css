@@ -921,6 +921,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
   align-items: center;
 }
 .camera-test-system-feature { grid-column: 1 / -1; }
+.camera-test-system-feature .home-work-figure { background: transparent; }
+.camera-test-system-feature .home-work-figure img { padding: 0; }
 .home-result-card .home-work-figure { border-bottom: 0; border-right: 1px solid var(--rule); }
 .home-result-card .home-work-figure img { aspect-ratio: auto; }
 
