@@ -41,6 +41,7 @@ HDR_VIDEO_PROJECT_URL = "https://github.com/ferazambuja/hdr-video-tools"
 MATLAB_MEASUREMENT_URL = "https://github.com/ferazambuja/colormeasure-matlab"
 MATLAB_MEASUREMENT_IMAGE = "assets/color-measurement-matlab/measurement-colorchecker.jpg"
 CAMERA_CONTROL_ROUTE = "/camera-control/"
+CAMERA_TEST_SYSTEM_ROUTE = "/camera-test-system/"
 CAMERA_CONTROL_FIGURES = {
     "REGIONS_APP_SHOT": {
         "file": "still-life-regions.jpg", "width": 2572, "height": 1716,
@@ -1376,6 +1377,13 @@ def build(
     shutil.copytree(site_dir / "assets" / "hdr-video-tools", output / "assets" / "hdr-video-tools")
     write(output / CAMERA_CONTROL_ROUTE.strip("/") / "index.html", camera_control_page(site_dir))
     pages_written += 1
+    camera_test_system = CAMERA_TEST_SYSTEM_ROUTE.strip("/")
+    case_source = site_dir / camera_test_system
+    case_output = output / camera_test_system
+    case_html = (case_source / "index.html").read_text(encoding="utf-8")
+    write(case_output / "index.html", case_html.replace("</head>", THEME_BOOTSTRAP + "\n</head>", 1))
+    shutil.copyfile(case_source / "camera-remote.webp", case_output / "camera-remote.webp")
+    pages_written += 1
     camera_assets = output / "assets" / "camera-control"
     camera_assets.mkdir(parents=True)
     for figure in CAMERA_CONTROL_FIGURES.values():
@@ -1987,6 +1995,17 @@ def selected_work(cards: list[Card]) -> str:
     )
     return (
         '<div class="home-work-grid">'
+        '<article class="home-work-card home-result-card camera-test-system-feature">'
+        f'<a class="home-work-figure" href="{CAMERA_TEST_SYSTEM_ROUTE}">'
+        f'<img src="{CAMERA_TEST_SYSTEM_ROUTE}camera-remote.webp" width="1265" height="712" loading="lazy" '
+        'alt="Pi Camera Remote showing a live camera view of the test chart and exposure and focus controls."></a>'
+        '<div><p class="project-kind">Raspberry Pi · C++ · libcamera</p>'
+        f'<h3><a href="{CAMERA_TEST_SYSTEM_ROUTE}">Building a camera test system</a></h3>'
+        '<p>I built an IMX708 test bench that shares camera controls between a browser and scripts. '
+        'Repeatable light changes showed why an experimental C++ controller stayed below target '
+        'after the highlights cleared.</p>'
+        f'<p class="project-action"><a href="{CAMERA_TEST_SYSTEM_ROUTE}">Read the camera engineering case study →</a></p>'
+        '</div></article>'
         + camera_control_feature()
         + hdr_video_tools_feature()
         + hdr

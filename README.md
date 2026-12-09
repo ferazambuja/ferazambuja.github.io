@@ -3,6 +3,11 @@
 Source for [ferazambuja.github.io](https://ferazambuja.github.io), a portfolio
 of imaging engineering, color science, photography, and research-tool work.
 
+[Building a camera test system](https://ferazambuja.github.io/camera-test-system/)
+documents browser and scripted IMX708 capture, C++ exposure validation, and RAW
+measurements. The self-contained case study and its homepage thumbnail live in
+`site/camera-test-system/`.
+
 [Capture Control](https://ferazambuja.github.io/camera-control/) presents the
 Mac toolkit for camera testing and image-quality analysis, with controlled
 iPhone and iPad capture through CameraPilot.
