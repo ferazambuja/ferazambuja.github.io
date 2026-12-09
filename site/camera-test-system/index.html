@@ -133,7 +133,7 @@
       <div class="prose">
         <h2 id="exposure-title">Exposure after a bright transient</h2>
         <p>In the six lamp-step and lens-cover trials, the experimental controller ended <strong>0.08–0.23 EV below its own target</strong>. Uncovering the lens produced a bright transient after exposure had reached its upper limit in darkness.</p>
-        <p>The controller reduced exposure when the brightest histogram bin in a color channel exceeded its guard threshold. The final readings were below that threshold in every trial. The policy held the earlier reduction for 13–28 seconds, timed from camera frames, so the recovered scene stayed darker than requested.</p>
+        <p>The controller reduced exposure when the brightest histogram bin in a color channel exceeded its guard threshold. During the final 13–28 seconds of the trials, the brightest-bin readings stayed below that threshold and the brightness meter stayed below target at the reduced exposure. The intervals come from camera-frame timestamps.</p>
         <p class="decision">I kept the supplied controller as the deployment baseline because the experimental controller missed its target in every trial. The supplied controller was assessed separately for an exposure plateau.</p>
       </div>
       <figure class="plate">
