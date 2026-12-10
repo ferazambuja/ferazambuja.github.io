@@ -45,6 +45,8 @@ CAMERA_CONTROL_ROUTE = "/camera-control/"
 CAMERA_CONTROL_PROJECT_URL = "https://github.com/ferazambuja/capture-control-app"
 CAMERA_CONTROL_STATISTICS_CSV = "still-life-channel-statistics.csv"
 CAMERA_TEST_SYSTEM_ROUTE = "/camera-test-system/"
+CAMERA_PIPELINE_ROUTE = "/camera-pipeline/"
+ML_DENOISING_ROUTE = "/ml-denoising/"
 CAMERA_CONTROL_FIGURES = {
     "MAC_PAIRED_LIVE_APP_SHOT": {
         "file": "mac-paired-live-view.jpg", "width": 2033, "height": 1440,
@@ -930,6 +932,12 @@ def topbar(canonical: str, nav_active: str, sidebar: bool = False) -> str:
     )
 
 
+def standalone_page(source: Path, canonical: str, nav_active: str) -> str:
+    text = source.read_text(encoding="utf-8")
+    text = text.replace("<!-- PORTFOLIO_TOPBAR -->", topbar(canonical, nav_active), 1)
+    return text.replace("</head>", f"{PORTFOLIO_CHROME}\n{THEME_BOOTSTRAP}\n</head>", 1)
+
+
 def project_actions(
     *shortcuts: tuple[str, str], project_url: str = "", section_id: str = ""
 ) -> str:
@@ -1428,9 +1436,8 @@ def build(
     camera_test_system = CAMERA_TEST_SYSTEM_ROUTE.strip("/")
     case_source = site_dir / camera_test_system
     case_output = output / camera_test_system
-    case_html = (case_source / "index.html").read_text(encoding="utf-8")
-    case_html = case_html.replace(
-        "<!-- PORTFOLIO_TOPBAR -->", topbar(CAMERA_TEST_SYSTEM_ROUTE, "camera-test-system"), 1
+    case_html = standalone_page(
+        case_source / "index.html", CAMERA_TEST_SYSTEM_ROUTE, "camera-test-system"
     )
     case_html = case_html.replace(
         "<!-- PROJECT_ACTIONS -->",
@@ -1440,10 +1447,17 @@ def build(
         ),
         1,
     )
-    case_head = f"{PORTFOLIO_CHROME}\n{THEME_BOOTSTRAP}\n</head>"
-    write(case_output / "index.html", case_html.replace("</head>", case_head, 1))
+    write(case_output / "index.html", case_html)
     shutil.copyfile(case_source / "camera-remote.webp", case_output / "camera-remote.webp")
     pages_written += 1
+    for route in (CAMERA_PIPELINE_ROUTE, ML_DENOISING_ROUTE):
+        report_path = Path(route.strip("/")) / "index.html"
+        write(output / report_path, standalone_page(site_dir / report_path, route, "imaging"))
+        pages_written += 1
+    burst_source = site_dir / CAMERA_PIPELINE_ROUTE.strip("/")
+    burst_output = output / CAMERA_PIPELINE_ROUTE.strip("/")
+    for name in ("bridge-single.png", "bridge-merged.png"):
+        shutil.copyfile(burst_source / name, burst_output / name)
     camera_asset_source = site_dir / "assets" / "camera-control"
     camera_assets = output / "assets" / "camera-control"
     camera_assets.mkdir(parents=True)
@@ -1469,6 +1483,7 @@ def build(
     )
     pages_written += 1
     shutil.copy2(site_dir / "site.css", output / "assets" / "site.css")
+    shutil.copy2(site_dir / "imaging-report.css", output / "assets" / "imaging-report.css")
     shutil.copy2(site_dir / "portfolio-chrome.css", output / "assets" / "portfolio-chrome.css")
     shutil.copy2(site_dir / "theme.js", output / "assets" / "theme.js")
     shutil.copy2(site_dir / "photo-viewer.js", output / "assets" / "photo-viewer.js")
@@ -1488,7 +1503,7 @@ def build(
     asset_versions = {
         f"/assets/{name}": hashlib.sha256((output / "assets" / name).read_bytes()).hexdigest()[:12]
         for name in (
-            "site.css", "portfolio-chrome.css", "photo-viewer.js",
+            "site.css", "portfolio-chrome.css", "imaging-report.css", "photo-viewer.js",
             "camera-control/still-life-regions.jpg", "camera-control/still-life-profile.jpg",
             "hdr-video-tools/01-workspace.png", "hdr-video-tools/hdr-viewer.avif",
             "hdr-video-tools/hdr-scope-panels.avif", "hdr-video-tools/hdr-comparison-panels.avif",
@@ -2078,6 +2093,7 @@ def selected_work(cards: list[Card]) -> str:
         '<p class="project-action" aria-hidden="true">Read the case study →</p>'
         '</div></article>'
         + camera_control_feature()
+        + camera_pipeline_feature()
         + hdr_video_tools_feature()
         + hdr
         + matlab_measurement
@@ -2102,6 +2118,27 @@ def selected_work(cards: list[Card]) -> str:
         + 'hue, lightness and chroma, and compare RGB gamut with screen-preview limits.</p></div></article>'
         + '</div><h2 id="selected-findings">What the studies found</h2>'
         + '<div class="home-results">' + ''.join(findings) + '</div>'
+    )
+
+
+def camera_pipeline_feature() -> str:
+    return (
+        '<article class="home-work-card home-work-feature home-burst-card">'
+        f'<a class="home-burst-link" href="{CAMERA_PIPELINE_ROUTE}" aria-labelledby="home-burst-title">'
+        '<div class="home-work-figure home-burst-figure">'
+        f'<figure><img src="{CAMERA_PIPELINE_ROUTE}bridge-single.png" width="256" height="256" '
+        'alt="Bridge pedestrians and paving from one frame, with visible grain" loading="lazy">'
+        '<figcaption>Single frame</figcaption></figure>'
+        f'<figure><img src="{CAMERA_PIPELINE_ROUTE}bridge-merged.png" width="256" height="256" '
+        'alt="The same crop after merging, with smoother paving and softer edges around moving legs" loading="lazy">'
+        '<figcaption>Merged frames</figcaption></figure></div>'
+        '<h3 id="home-burst-title">When should a camera merge frames?</h3></a>'
+        '<div><p>Merging RAW frames smoothed grain and softened moving edges. With the extra '
+        'alignment check in place, some tests exceeded their error limits. The study kept the baseline merge.</p>'
+        f'<p class="project-action"><a href="{ML_DENOISING_ROUTE}">Related denoising study →</a></p>'
+        f'<p class="home-burst-credit"><a href="{CAMERA_PIPELINE_ROUTE}#image-credit">HDR+ crop credit</a> · '
+        '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div>'
+        '</article>'
     )
 
 

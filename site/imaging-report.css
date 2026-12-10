@@ -1,0 +1,36 @@
+@media screen {
+  @supports (color: light-dark(black, white)) {
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#f2f0e7, #17211d);
+      --white: light-dark(#faf9f3, #1e2d26);
+      --ink: light-dark(#152822, #eaf0e8);
+      --muted: light-dark(#475e53, #bdccc1);
+      --line: light-dark(#c5cec1, #53675a);
+      --green: light-dark(#215d4f, #a2c9b1);
+      --warm: light-dark(#e6ebd8, #27392e);
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+
+    a:focus-visible, summary:focus-visible { outline-color: light-dark(#9c492c, #ecc49e); }
+    .skip { background: var(--paper); }
+    .skip:focus-visible { outline-color: var(--ink); }
+    .registration-table tbody td:last-child { color: light-dark(#783e29, #f0b99e); }
+  }
+}
+
+.byline { padding: 0; border: 0; margin: 0 0 .8rem; }
+.contribution { margin-bottom: .85rem; }
+.byline:has(+ .contribution) { margin-bottom: .25rem; }
+
+@media screen and (max-width: 690px) {
+  .hero-inner { padding-block: 1.6rem; gap: 1rem; }
+  .hero h1 { font-size: clamp(2.3rem, 9vw, 2.9rem); }
+  .hero .deck { font-size: 1rem; }
+}
+
+@media print {
+  .topbar { display: none; }
+}

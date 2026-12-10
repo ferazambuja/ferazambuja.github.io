@@ -1148,6 +1148,17 @@ html:has(.photo-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .home-work-card .project-action { margin-top: 1rem; }
 
+.home-burst-link { display: block; color: var(--ink); text-decoration: none; }
+.home-burst-link:hover h3 { color: var(--accent); }
+.home-burst-link:focus-visible { outline-offset: -3px; }
+.home-burst-link h3 { margin: 0.95rem 1.2rem 0; }
+.home-burst-card > div { padding-top: 0.65rem; }
+.home-burst-figure { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.home-burst-figure figure { margin: 0; }
+.home-work-feature .home-burst-figure img { display: block; aspect-ratio: 1; }
+.home-burst-figure figcaption { padding: 0.25rem 0.6rem; color: var(--ink-soft); font-size: 0.82rem; }
+.home-burst-card .home-burst-credit { margin-top: 0.65rem; font-size: 0.8rem; }
+
 /* The sidebar's one operable item. Reads as a control, not as another
    document in the list above it. */
 .side-tool { margin: 1.6rem 0 0; }
