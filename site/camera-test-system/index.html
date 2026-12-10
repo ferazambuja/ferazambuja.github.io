@@ -116,7 +116,7 @@
     <div>
       <p class="print-byline">Fernando Voltolini de Azambuja</p>
       <h1>Measuring exposure on the IMX708</h1>
-      <p class="deck">I tested a Camera Module 3 Standard (Sony IMX708) on a Raspberry Pi running libcamera. I measured how exposure recovers after a bright transient and how Bayer RAW signal follows shutter time. Exposure stayed low after the highlights cleared.</p>
+      <p class="deck">I chose the Raspberry Pi Camera Module 3 Standard so I could work directly with Bayer RAW data and exposure control in libcamera. I built a bench to repeat lighting changes, measure exposure recovery, and characterize RAW response to shutter time. The experimental C++ controller ended below target in all six trials, so I kept the supplied controller as the baseline.</p>
       <!-- PROJECT_ACTIONS -->
     </div>
     <figure class="hero-figure">

@@ -72,6 +72,10 @@ supported rendition.
 
 ## Example workflow
 
+Working with professional cameras made me appreciate what the iPhone can
+capture and want to test how its settings and processing shape the finished
+photo.
+
 ### Bayer photon transfer
 
 1. **Capture a series.** At a fixed ISO, capture repeated Bayer RAW frames at

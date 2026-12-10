@@ -2,8 +2,9 @@
 
 # Imaging Engineering & Color Science
 
-I build tools and experiments that connect camera and display measurements
-to the images we see, using C++20, Python, Swift/Metal and MATLAB.
+I build software and experiments for cameras, displays, and measurement
+instruments. My graduate work in color science at RIT and my experience in
+photography and digital capture shape how I measure image quality.
 
 ## Selected work
 
