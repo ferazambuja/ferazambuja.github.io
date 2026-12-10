@@ -71,7 +71,7 @@
 }
 .tool-button:hover { background: var(--accent, var(--green, #156f72)); }
 
-@media (max-width: 74rem) {
+@media (max-width: 78rem) {
   .topbar .topbar-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

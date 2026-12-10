@@ -906,7 +906,7 @@ def topbar(canonical: str, nav_active: str, sidebar: bool = False) -> str:
         ("/", "Home", "home"),
         (CAMERA_TEST_SYSTEM_ROUTE, "Camera test system", "camera-test-system"),
         (CAMERA_CONTROL_ROUTE, "Capture Control", "camera-control"),
-        (f"/{IMAGING.key}/", "Imaging", "imaging"),
+        (f"/{IMAGING.key}/", "Imaging studies", "imaging"),
         (HDR_ROUTE, "HDR Research", "hdr"),
         (HDR_VIDEO_TOOLS_ROUTE, "HDR Video Tools", "hdr-video-tools"),
         (REFLECTIVE_ROUTE, "Reflective display", "reflective"),
@@ -950,6 +950,17 @@ def project_actions(
         links.append(f'<a href="{html.escape(fragment, quote=True)}">{html.escape(label)} ↓</a>')
     anchor = f' id="{html.escape(section_id, quote=True)}"' if section_id else ""
     return f'<p class="tool-actions"{anchor}>{"".join(links)}</p>'
+
+
+def image_processing_links() -> str:
+    return (
+        '<nav class="image-processing-links" aria-labelledby="image-processing-label">'
+        '<span id="image-processing-label">Image processing studies</span>'
+        '<ul>'
+        f'<li><a href="{CAMERA_PIPELINE_ROUTE}">RAW burst fusion</a></li>'
+        f'<li><a href="{ML_DENOISING_ROUTE}">Denoising and edge detail</a></li>'
+        '</ul></nav>'
+    )
 
 
 def page(
@@ -1936,7 +1947,8 @@ def project_landing(
 
     body = (
         f'<h1>{html.escape(project.title)}</h1>'
-        f'<p class="lede">{html.escape(project.tagline)}</p>'
+        + image_processing_links()
+        + f'<p class="lede">{html.escape(project.tagline)}</p>'
         + project_actions(
             ("Reference implementations", "#how-it-is-computed"), project_url=project.repo_url
         )
@@ -2135,7 +2147,6 @@ def camera_pipeline_feature() -> str:
         '<h3 id="home-burst-title">When should a camera merge frames?</h3></a>'
         '<div><p>Merging RAW frames smoothed grain and softened moving edges. With the extra '
         'alignment check in place, some tests exceeded their error limits. The study kept the baseline merge.</p>'
-        f'<p class="project-action"><a href="{ML_DENOISING_ROUTE}">Related denoising study →</a></p>'
         f'<p class="home-burst-credit"><a href="{CAMERA_PIPELINE_ROUTE}#image-credit">HDR+ crop credit</a> · '
         '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div>'
         '</article>'
@@ -2417,6 +2428,7 @@ def home_page(site_dir: Path, cards: list[Card]) -> str:
         home_md, doc_dir=PurePosixPath("."), project=IMAGING
     )
     replacements = {
+        "<!-- IMAGE_PROCESSING_LINKS -->": image_processing_links(),
         "<!-- PHOTOGRAPHY_BANNER -->": photography_banner(),
         "<!-- SELECTED_WORK -->": selected_work(cards),
     }

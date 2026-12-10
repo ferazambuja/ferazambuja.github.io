@@ -1,6 +1,8 @@
-<!-- PHOTOGRAPHY_BANNER -->
-
 # Imaging Engineering & Color Science
+
+<!-- IMAGE_PROCESSING_LINKS -->
+
+<!-- PHOTOGRAPHY_BANNER -->
 
 I build software and experiments for cameras, displays, and measurement
 instruments. My graduate work in color science at RIT and my experience in
